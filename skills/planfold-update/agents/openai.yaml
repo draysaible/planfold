@@ -1,0 +1,6 @@
+interface:
+  display_name: "planfold-update"
+  short_description: "Update planfold and, if you want, this project's rules"
+
+policy:
+  allow_implicit_invocation: false

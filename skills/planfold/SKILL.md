@@ -26,7 +26,7 @@ Briefly show the folder path and the files, with what goes into each. Create the
 
 Every project has:
 
-- `AGENTS.md` · copy [the template](assets/AGENTS.md) whole, then fill in the parts in `<angle brackets>`. Keep every rule as it is; don't shorten, summarize or reword them, and change one only where the plan says otherwise. Translate it if the user speaks another language. For the agent file line, copy the entry for the tool you are running in from [the tool list](references/tools.md)
+- `AGENTS.md` · copy [the template](assets/AGENTS.md) whole, then fill in the parts in `<angle brackets>`. Keep every rule as it is; don't shorten, summarize or reword them, and change one only where the plan says otherwise. Translate it if the user speaks another language. For the agent file line, copy the entry for the tool you are running in from [the tool list](references/tools.md). Keep the version line at the end as it is
 - `CLAUDE.md` · only the line `@AGENTS.md`. Claude Code needs it; other tools read `AGENTS.md` directly
 - `plan.md` · what the project is, its limits, its phases. The next phase in detail, later ones in a sentence each
 - `status.md` · where we left off, what comes next

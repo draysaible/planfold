@@ -11,7 +11,25 @@ It is made for projects that take many sessions, such as a game or an app. For a
 
 ## Install
 
-With [Node.js](https://nodejs.org) installed, run this in a terminal and pick your tool from the list:
+Paste this into your AI coding tool:
+
+```text
+Install the planfold skill for me from https://github.com/draysaible/planfold
+
+1. Download the repository to a temporary folder.
+2. Read skills/planfold/SKILL.md and tell me in two sentences what it does.
+3. Ask me: "Do you want the update add-on too? When a new version comes out, it updates
+   planfold and, if you want, your existing projects with one command."
+4. Copy the whole skills/planfold folder to ~/.claude/skills/planfold if you are Claude
+   Code, or to ~/.agents/skills/planfold if you are another tool. If I said yes, copy
+   skills/planfold-update next to it. If a folder already exists, ask me before
+   replacing it.
+5. Check that every file was copied, then delete the temporary folder.
+
+Don't change any other file or setting.
+```
+
+**Prefer the terminal?** With [Node.js](https://nodejs.org) installed, run this. It lets you pick `planfold`, the optional `planfold-update`, and your tools:
 
 ```sh
 npx skills add draysaible/planfold -g
@@ -19,25 +37,13 @@ npx skills add draysaible/planfold -g
 
 This uses the open source [skills](https://github.com/vercel-labs/skills) installer, which sends anonymous usage data. Set `DISABLE_TELEMETRY=1` to turn that off.
 
-**No Node.js?** Paste this into your AI coding tool:
-
-```text
-Install the planfold skill for me from https://github.com/draysaible/planfold
-
-1. Download the repository to a temporary folder.
-2. Read skills/planfold/SKILL.md and tell me in two sentences what it does.
-3. Copy the whole skills/planfold folder to ~/.claude/skills/planfold if you are Claude
-   Code, or to ~/.agents/skills/planfold if you are another tool. If that folder already
-   exists, ask me before replacing it.
-4. Check that SKILL.md, assets/AGENTS.md and references/tools.md are in place, then delete
-   the temporary folder.
-
-Don't change any other file or setting.
-```
-
 Your tool may ask for permission before it writes to the skills folder. Allow it.
 
 Then start a new session and type `/planfold`, or `$planfold` in Codex. If it shows up in the list, you're ready.
+
+### The add-on: planfold-update
+
+Optional, but recommended. planfold works fully without it. It adds one command, `/planfold-update`, for when a new version comes out. [See how updating works](#when-a-new-version-comes-out). You can add it later too: run the same install again.
 
 ### Where it works
 
@@ -64,6 +70,7 @@ It needs a tool that can create files on your computer, so a normal ChatGPT or C
 git clone https://github.com/draysaible/planfold.git
 mkdir -p ~/.agents/skills
 cp -r planfold/skills/planfold ~/.agents/skills/
+cp -r planfold/skills/planfold-update ~/.agents/skills/   # optional add-on
 ```
 
 **By hand, in Windows PowerShell**
@@ -72,6 +79,8 @@ cp -r planfold/skills/planfold ~/.agents/skills/
 git clone https://github.com/draysaible/planfold.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse planfold\skills\planfold "$HOME\.agents\skills\"
+# optional add-on:
+Copy-Item -Recurse planfold\skills\planfold-update "$HOME\.agents\skills\"
 ```
 
 For Claude Code, use `.claude` instead of `.agents` in both.
@@ -83,9 +92,15 @@ For Claude Code, use `.claude` instead of `.agents` in both.
 /plugin install planfold@planfold
 ```
 
-Installed as a plugin, the command is `/planfold:planfold`.
+For the optional add-on, also run:
 
-**Update:** install it again. **Remove:** delete the `planfold` folder from your skills folder. Projects you already made keep working, because their rules live in their own folder.
+```text
+/plugin install planfold-update@planfold
+```
+
+Installed as plugins, the commands are `/planfold:planfold` and `/planfold-update:planfold-update`.
+
+**Update without the add-on:** install it again. This updates planfold for new projects only. **Remove:** delete the `planfold` and `planfold-update` folders from your skills folder. Projects you already made keep working, because their rules live in their own folder.
 
 </details>
 
@@ -141,6 +156,58 @@ The main agent hands production work to subagents and checks the result. You jud
 ### 4. Change sessions
 
 Long sessions get slow, expensive and forgetful. After two or three jobs the agent saves the decisions, commits to Git and hands you the first line for a new session. Open one and paste it.
+
+## When a new version comes out
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/update-dark.png">
+  <img alt="You update planfold on your computer once, for example from 1.3.0 to 1.4.0. New projects start with the new rules. Projects you already made keep their own rules until you open one and run /planfold-update, where you pick the changes." src="images/update-light.png">
+</picture>
+
+Each project has its own copy of the rules, so an update can't change it behind your back. With the [planfold-update add-on](#the-add-on-planfold-update), one command takes care of both.
+
+**1. Open the project you want to bring up to date** and type this (`$planfold-update` in Codex):
+
+```text
+/planfold-update
+```
+
+**2. It asks about planfold on your computer first.** The version numbers and changes here are made up:
+
+```text
+planfold on this computer: 1.3.0. New version: 1.4.0.
+This affects only the projects you make from now on. Update it?
+```
+
+**3. Then it asks about the open project.** You can take all, some or none:
+
+```text
+Saltlight still uses the 1.3.0 rules, and works fine with them. You could take:
+
+1. New: show a two-line plan before changing more than five files.
+2. Changed: ask before adding files over 20 MB to Git. It was 50 MB.
+3. You changed this one yourself: suggest a new session after every job.
+   planfold now says after three or four jobs. Which one do you want to keep?
+```
+
+**4. Answer in your own words,** such as `Take 1, skip 2, keep mine for 3`. Then open a new session so the new rules load.
+
+| In your project | What happens |
+| --- | --- |
+| Rules you picked | Updated in `AGENTS.md` and saved as one Git commit, so you can undo it in one step |
+| Rules you turned down | Stay as they are. You aren't asked about them again unless they change |
+| Rules you wrote or changed yourself | Stay as they are, unless you choose the new version |
+| Your plan, status, topic files, examples and the work itself | Never touched |
+| Agent files | Changed only if a rule you picked affects them, and only after asking |
+
+**Good to know**
+
+- **Several old projects?** Run it in each one you still work on. A finished project can stay as it is.
+- **Not inside a project?** It only updates planfold on your computer.
+- **Made the project before 1.3.0?** It has no version number in it, so planfold-update works out the closest version and tells you it's a guess.
+- **Installed planfold before 1.3.0?** Install it again once to get the add-on.
+- **Installed as a plugin?** Update planfold itself from `/plugin`. The command still handles your projects.
+- It goes online only when you run it. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## Who reads what
 
