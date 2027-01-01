@@ -61,7 +61,7 @@ Installed as a plugin, the command is `/planfold:planfold`.
 
 </details>
 
-You need Claude Code 2.1.271 or later, and Git with your name and email set.
+You need Claude Code 2.1.292 or later, and Git with your name and email set.
 
 ## How it works
 
@@ -120,10 +120,37 @@ Long sessions get slow, expensive and forgetful. After two or three jobs Claude 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/pick-dark.png">
-  <img alt="A grid of three jobs. Building the lamp room uses look.md, an example image and the builder agent. Researching foghorns uses sound.md and the researcher agent. Writing a letter uses story.md and a newly written writer agent." src="images/pick-light.png">
+  <img alt="A grid of three jobs. Building the lamp room uses look.md, an example image and the builder agent. Researching foghorns uses sound.md and the researcher agent. Writing a letter uses story.md and a newly written writer agent. Effort is medium, low and high." src="images/pick-light.png">
 </picture>
 
-A subagent can't see your chat. For every job the main agent picks the files to read and an agent with the right tools. Agents are small files in `.claude/agents/`. There is one per *type* of job, and the main agent writes a new one only when none fits.
+A subagent can't see your chat. For every job the main agent picks the files to read and an agent with the right tools. Agents are small files in `.claude/agents/`. There is one per *type* of job, and the main agent writes a new one only when none fits. Claude Code may ask for your permission before it writes there.
+
+It also decides how hard each subagent works, with Claude Code's `effort` setting:
+
+| Effort | Used for |
+| --- | --- |
+| `low` | Work with known steps: renaming, repeating an approved example, finding one fact |
+| `medium` | Ordinary production with clear limits |
+| `high` | Connected parts, a bug with an unknown cause, work that needs design decisions |
+
+Each agent file has a usual level, and a single job can get a different one. `xhigh` and `max` are used only if you ask. The idea of matching power to the job comes from [Superpowers](https://github.com/obra/superpowers), which does it by choosing the model. planfold keeps your model and changes the effort.
+
+## OpenAI and Anthropic describe the same ideas
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/sources-dark.png">
+  <img alt="Three planfold habits, each connected to a published source. Short rules with separate topic files: OpenAI, February 2026. A fresh subagent for each job: Anthropic, September 2025. New sessions that pick up the work: Anthropic, November 2025." src="images/sources-light.png">
+</picture>
+
+Check it yourself:
+
+| In planfold | Source | Section to read |
+| --- | --- | --- |
+| A short `AGENTS.md`, details in topic files | OpenAI, [Harness engineering](https://openai.com/index/harness-engineering) | We made repository knowledge the system of record |
+| A fresh subagent that reports back briefly | Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Sub-agent architectures |
+| `status.md`, Git and a new session | Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | Getting up to speed |
+
+These posts support the separate ideas. Neither company made, tested or endorsed planfold, and the way it combines them is its own.
 
 ## Keep subagents cheap to start
 

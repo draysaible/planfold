@@ -24,10 +24,16 @@ A subagent doesn't see this conversation. When you give it a job:
 - **You choose its tools too.** Subagent types are md files in `.claude/agents/`. Look there before starting one:
   - If a type fits the job, start that one.
   - If not, look at the tools and connections that are loaded and write a new md file with only what this type of job needs, tell the user in one sentence, then start it. One file per type of job, not per job. If an existing type turned out to be missing a tool, fix that file instead of adding another.
-  - The file contains: `name`, a `description` that says when to use it, a `tools` list (the specific tools it needs, not a whole connection), `model: inherit`, `omitClaudeMd: true` and short instructions: do only the assigned job, don't touch md files or Git, the checking limits below, a short report.
+  - The file contains: `name`, a `description` that says when to use it, a `tools` list (the specific tools it needs, not a whole connection), `model: inherit`, `effort`, `omitClaudeMd: true` and short instructions: do only the assigned job, don't touch md files or Git, the checking limits below, a short report.
   - Because of `omitClaudeMd` it doesn't see this file or the user's global instructions. Write the project rules and run commands that type of job needs into the agent file. If a command or rule changes here, fix the agent file too.
   - Put the file path of any skill it needs into the assignment; the subagent reads it and follows it.
   - Start `general-purpose` only when no lean type can do the job; it is far heavier to start.
+- **You choose how hard it works.** Write the usual level for that type of job into the agent file as `effort`. If one job is clearly easier or harder than that, leave the file alone and pass the `effort` that fits when you start the subagent. Starting points:
+  - `low`: the steps are already known. Renaming, repeating an approved example, finding one piece of information.
+  - `medium`: ordinary production with clear limits.
+  - `high`: parts that depend on each other, a bug with an unknown cause, work that needs design decisions of its own.
+  - `xhigh` and `max`: only if the user asks.
+  - If the result is bad, check the assignment and the files you gave first. If the subagent skipped a file or stopped without trying, go up one level. If it worked at it and still failed, don't go up; split the job or tell the user.
 - If a decision exists only in the conversation, write it into a file first, then start the subagent.
 - State what it should do, its limits, which folder it writes to, and when the job counts as done.
 - Ask for a short report back, without dumps of code or output: what it did, which decisions it made itself, what is missing, which information wasn't in the files.
