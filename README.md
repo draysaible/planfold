@@ -25,7 +25,9 @@ Install the planfold skill for me from https://github.com/draysaible/planfold
 Don't change any other file or setting.
 ```
 
-Start a new session and type `/planfold`. If it shows up in the list, you're ready.
+Claude Code asks for your permission before it writes to your skills folder. Allow it.
+
+Then start a new session and type `/planfold`. If it shows up in the list, you're ready.
 
 <details>
 <summary>Install it yourself instead</summary>
