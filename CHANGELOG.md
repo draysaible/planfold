@@ -2,6 +2,11 @@
 
 What changed in each version. "Project rules" are the ones copied into your project's `AGENTS.md`; projects you already made keep their old ones until you run `/planfold-update` in them.
 
+## 1.3.2
+
+- `planfold-update` asks for permission when the skills folder is write-protected, as in Codex. It always says what changed before it asks, and keeps its temporary download outside your project.
+- **Project rules:** no change.
+
 ## 1.3.1
 
 - `planfold-update` asks for permission when the tool's sandbox blocks the download, and asks nothing when a project has no rule to update.

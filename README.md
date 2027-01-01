@@ -207,7 +207,7 @@ Saltlight still uses the 1.3.0 rules, and works fine with them. You could take:
 - **Made the project before 1.3.0?** It has no version number in it, so planfold-update works out the closest version and tells you it's a guess.
 - **Installed planfold before 1.3.0?** Install it again once to get the add-on.
 - **Installed as a plugin?** Update planfold itself from `/plugin`. The command still handles your projects.
-- **Using Codex?** It may ask for permission to download the new version from GitHub. Allow it.
+- **Using Codex?** It may ask for permission to download the new version, write to the skills folder, save the Git commit and delete the temporary download. Read each request, then allow it.
 - It goes online only when you run it. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
 
 ## Who reads what
