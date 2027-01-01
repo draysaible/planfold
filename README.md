@@ -144,16 +144,6 @@ Measured in one of my own game projects, in the desktop app with 12 MCP servers 
 
 planfold tells Claude to write its agents this way, so there is nothing for you to set up.
 
-### Prompt: measure it
-
-```text
-Find the transcripts of this project's latest subagents, under
-~/.claude/projects/<project>/<session>/subagents/.
-For each one, take the first assistant message and add input_tokens, cache_read_input_tokens
-and cache_creation_input_tokens.
-Show me a table with agent type, job and startup tokens. Don't change any file.
-```
-
 ## Give small jobs together
 
 <picture>
@@ -176,6 +166,18 @@ Every new subagent pays the startup cost again. This one is in your hands:
 - It writes the files in the language you are speaking.
 - Large working files go into `raw/`, which stays out of Git. Back that folder up yourself.
 - Everything it sets up is plain text. To change how a project works, edit its `AGENTS.md`.
+
+## Optional: measure your subagents
+
+Curious how many tokens your own subagents load before they start working? Paste this in your project folder:
+
+```text
+Find the transcripts of this project's latest subagents, under
+~/.claude/projects/<project>/<session>/subagents/.
+For each one, take the first assistant message and add input_tokens, cache_read_input_tokens
+and cache_creation_input_tokens.
+Show me a table with agent type, job and startup tokens. Don't change any file.
+```
 
 ## Optional: make your main session lighter too
 
