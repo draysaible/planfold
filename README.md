@@ -137,34 +137,12 @@ Measured in one of my own game projects, in the desktop app with 12 MCP servers 
 | What was loaded | Tokens | How to avoid it |
 | --- | ---: | --- |
 | Built-in and app tools | 34,000 | Give the agent a short `tools:` list |
-| List of installed skills | 10,000 | Short `tools:` list, and hide skills this project doesn't use |
+| List of installed skills | 10,000 | Same short `tools:` list |
 | The assignment and your `CLAUDE.md` rules | 9,000 | `omitClaudeMd: true`, with the rules it needs in the agent file |
-| MCP servers | 9,000 | Short `tools:` list, and switch off servers this project doesn't use |
+| MCP servers | 9,000 | Same short `tools:` list |
 | Everything else | 6,000 | |
 
-planfold tells Claude to write its agents this way. Hiding skills and switching off servers is up to you. It helps your **main session** and any `general-purpose` agent, which still load all of it.
-
-### Prompt: clean up skills and MCP servers
-
-Paste this in your project folder:
-
-```text
-Help me cut down what Claude Code loads in this project. Change nothing until I approve.
-
-1. List the MCP servers and skills available in this session, and where each one comes from.
-2. Read AGENTS.md, plan.md and the topic files. Mark each server and skill as needed,
-   sometimes or not needed here, with a short reason.
-3. Show me the list and wait for my answer.
-
-After I approve:
-- Skills: add them to "skillOverrides" in this project's .claude/settings.local.json. Use
-  "user-invocable-only" for sometimes and "off" for not needed. Keep every setting that is
-  already there.
-- Plugin skills ignore that setting. Tell me which plugins to turn off in /plugin.
-- MCP servers: don't edit or remove my configuration. Give me the names to switch off in
-  /mcp, which only affects this project.
-- Make sure .claude/settings.local.json is in .gitignore.
-```
+planfold tells Claude to write its agents this way, so there is nothing for you to set up.
 
 ### Prompt: measure it
 
@@ -198,6 +176,28 @@ Every new subagent pays the startup cost again. This one is in your hands:
 - It writes the files in the language you are speaking.
 - Large working files go into `raw/`, which stays out of Git. Back that folder up yourself.
 - Everything it sets up is plain text. To change how a project works, edit its `AGENTS.md`.
+
+## Optional: make your main session lighter too
+
+Your subagents are already lean. Your main session still loads every skill and MCP server you have installed, including ones this project never uses. To clean that up, paste this in your project folder:
+
+```text
+Help me cut down what Claude Code loads in this project. Change nothing until I approve.
+
+1. List the MCP servers and skills available in this session, and where each one comes from.
+2. Read AGENTS.md, plan.md and the topic files. Mark each server and skill as needed,
+   sometimes or not needed here, with a short reason.
+3. Show me the list and wait for my answer.
+
+After I approve:
+- Skills: add them to "skillOverrides" in this project's .claude/settings.local.json. Use
+  "user-invocable-only" for sometimes and "off" for not needed. Keep every setting that is
+  already there.
+- Plugin skills ignore that setting. Tell me which plugins to turn off in /plugin.
+- MCP servers: don't edit or remove my configuration. Give me the names to switch off in
+  /mcp, which only affects this project.
+- Make sure .claude/settings.local.json is in .gitignore.
+```
 
 ## License
 
