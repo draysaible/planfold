@@ -16,15 +16,24 @@ mark{color:inherit;padding:2px 6px;margin:0 -2px}.ma{background:var(--as);box-sh
 .f{position:absolute;left:730px;width:414px;height:92px}.f .n{font-size:22px}.f .d{font-size:19px;color:var(--mut)}
 /* flow */
 #flow{height:530px}.st{position:absolute;top:130px;width:250px}.num{font-size:64px;font-weight:700;line-height:1;letter-spacing:-2px}
-.st h3{font-size:27px;font-weight:600;margin:10px 0 8px}.st p{font-size:20px;color:var(--mut)}.st .u{margin-top:14px;padding-top:12px;border-top:2px solid var(--line);font-size:20px;color:var(--ink)}
+.st h3{font-size:27px;font-weight:600;margin:10px 0 8px}.st p{font-size:22px;line-height:1.3;color:var(--mut)}.st .u{margin-top:14px;padding-top:12px;border-top:2px solid var(--line);font-size:22px;color:var(--ink)}
 /* matrix */
-#pick{height:860px}table{border-collapse:collapse;margin-top:26px;width:100%}th,td{height:50px;text-align:center;border-bottom:2px solid var(--soft);font-weight:400}th{vertical-align:bottom;padding-bottom:14px;font-size:21px;line-height:1.2;width:215px}
-td:first-child,th:first-child{text-align:left;width:auto;font-size:21px}.dot{display:inline-block;vertical-align:middle;width:26px;height:26px;background:var(--b);clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}.dot.o{background:var(--a)}
-.no{display:inline-block;vertical-align:middle;width:8px;height:2px;background:var(--line)}.grp td{height:44px;font-size:19px;color:var(--mut);vertical-align:bottom;padding-bottom:6px;text-align:left}
+#pick{height:904px}.ck{font-size:19px}table{border-collapse:collapse;margin-top:26px;width:100%}th,td{height:50px;text-align:center;border-bottom:2px solid var(--soft);font-weight:400}th{vertical-align:bottom;padding-bottom:14px;font-size:21px;line-height:1.2;width:215px}
+td:first-child,th:first-child{text-align:left;width:auto;font-size:21px}.dot{display:inline-block;vertical-align:middle;width:26px;height:26px;background:var(--b);clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}.dot.o{background:var(--a);clip-path:none;border-radius:50%}
+.no{display:inline-block;vertical-align:middle;width:10px;height:2px;background:var(--mut);opacity:.6}.grp td{height:44px;font-size:19px;color:var(--mut);vertical-align:bottom;padding-bottom:6px;text-align:left}
 .new{font-size:18px;margin-left:8px}
 /* sources */
 #sources{height:610px}#sources .f{left:56px;width:420px;height:112px;display:flex;flex-direction:column;justify-content:center}#sources .p{position:absolute;left:620px;width:524px;height:112px;padding-left:20px;display:flex;flex-direction:column;justify-content:center}
 #sources .p b{font-size:24px;font-weight:600}#sources .p span{font-size:20px;color:var(--mut)}#sources .p i{font-style:normal;font-weight:400;color:var(--mut);font-size:20px;margin-left:8px}
+/* give */
+#give{height:500px}#give h2{font-size:40px}#give .say{top:150px;width:580px;font-size:30px;line-height:1.75}#give .say b{font-size:22px;line-height:1.35}#give mark{margin:0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#give .f{left:690px;width:454px;height:158px;padding:16px 24px}#give h3{font-size:30px;font-weight:600;line-height:1.2}#give .j{font-size:25px;margin:4px 0 8px}#give .k{font-size:22px;color:var(--mut)}#give .k:before{content:"✓ ";font-family:"Segoe UI Symbol",sans-serif}
+/* social preview: the hero without the last card, with larger file text */
+.social{width:1280px}.social #hero{width:1280px;padding:48px 96px}.social .say{left:96px}.social .f{left:726px;width:470px;height:106px}.social .f .n{font-size:26px}.social .f .d{font-size:22px}.social .f:last-of-type{display:none}
+/* why */
+#why{height:676px}#why .k{position:absolute;top:44px;width:524px}#why .k h2{font-size:38px}#why .k p{font-size:24px;color:var(--mut);margin-top:6px}
+#why .pr{position:absolute;top:166px;width:252px;text-align:center;font-size:26px}#why .pr mark{padding:4px 12px}
+#why .f{top:300px;width:246px;height:276px;padding:24px 18px}#why .n{font-size:25px;line-height:1.65;white-space:nowrap}#why .a{border-top:2px solid var(--line);margin-top:16px;padding-top:14px;font-size:24px;line-height:1.35}#why .a b{display:block;font-weight:400;font-size:21px;color:var(--mut)}
 /* bars */
 #cost{height:376px}#batch{height:340px}.row{display:grid;grid-template-columns:270px 1fr;align-items:center;margin-top:30px}.row .l{font-size:22px;line-height:1.2}.row .l small{display:block;font-size:18px;color:var(--mut)}
 .bar{height:46px;border-radius:0 4px 4px 0;background:var(--b)}.bw{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;white-space:nowrap}
@@ -37,21 +46,34 @@ html:lang(zh-CN) body{font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC'
 <div class="say" style="top:222px"><b>You</b><mark class="ma">The keeper is the only person we ever see.</mark><br>The rest arrives in letters.</div>
 <div class="say" style="top:358px"><b>You</b><mark class="mb">No jump scares.</mark> They'd ruin the quiet.</div>
 <div class="say" style="top:494px"><b>You</b><mark class="mc">At night the lamp is the only light.</mark></div>
-<div class="sheet f" style="top:192px"><div class="n mono">story.md</div><div class="d">Decisions: one visible character</div></div>
+<div class="sheet f" style="top:192px"><div class="n mono">story.md</div><div class="d">Decisions: only the keeper appears</div></div>
 <div class="sheet f" style="top:304px"><div class="n mono">gameplay.md</div><div class="d">Avoid: jump scares, they break the quiet</div></div>
 <div class="sheet f" style="top:416px"><div class="n mono">look.md</div><div class="d">Decisions: lamp is the only night light</div></div>
 <div class="sheet f" style="top:528px;height:64px"><div class="n mono mut" style="font-size:20px">AGENTS.md  plan.md  status.md</div></div>
 </section>
 <section id="flow"><h2>You run it once. After that, the project's own files take over.</h2>
-<div class="st" style="left:56px"><div class="num">1</div><h3>Talk</h3><p>Plan in a normal chat. The skill isn't running yet.</p><p class="u">You argue, change your mind, decide.</p></div>
-<div class="st" style="left:336px"><div class="num" style="color:var(--a)">2</div><h3 class="mono" style="font-size:25px">/planfold</h3><p>It shows the folder and files it wants to create.</p><p class="u">You approve. It writes them and starts Git.</p></div>
-<div class="st" style="left:616px"><div class="num">3</div><h3>Work</h3><p>Open your tool in the new folder. Subagents build, the main agent checks.</p><p class="u">You judge look and feel. Decisions go into files.</p></div>
-<div class="st" style="left:896px"><div class="num">4</div><h3>Fresh session</h3><p>After two or three jobs the agent saves, commits and suggests a new session.</p><p class="u">You paste the first line it hands you.</p></div>
-<svg class="wire" viewBox="0 0 1200 530" fill="none" stroke="var(--b)" stroke-width="3"><path d="M1010 425V465H730V433"/><path d="M720 445l10-14 10 14"/></svg>
-<div style="position:absolute;left:750px;top:474px;font-size:20px" class="mut">repeats for the whole project</div>
+<div class="st" style="left:56px"><div class="num">1</div><h3>Talk</h3><p>Plan in a normal chat.</p><p class="u">You explore ideas and decide.</p></div>
+<div class="st" style="left:336px"><div class="num" style="color:var(--a)">2</div><h3 class="mono" style="font-size:25px">/planfold</h3><p>It shows the files it wants to create.</p><p class="u">You approve, it writes them.</p></div>
+<div class="st" style="left:616px"><div class="num">3</div><h3>Work</h3><p>Subagents build, the main agent checks.</p><p class="u">You judge look and feel.</p></div>
+<div class="st" style="left:896px"><div class="num">4</div><h3>Fresh session</h3><p>After two or three large jobs. The agent saves first.</p><p class="u">You paste the first line it gives you.</p></div>
+<svg class="wire" viewBox="0 0 1200 530" fill="none" stroke="var(--b)" stroke-width="3"><path d="M1010 432V466H730V438"/><path d="M720 450l10-14 10 14"/></svg>
+<div style="position:absolute;left:750px;top:475px;font-size:20px" class="mut">repeats for the whole project</div>
+</section>
+<section id="give"><h2>One message in, the right agents out</h2>
+<svg class="wire" viewBox="0 0 1200 500" fill="none" stroke-width="3"><path stroke="var(--a)"/><path stroke="var(--b)"/></svg>
+<div class="say"><b>You</b><mark class="ma">Model the door, the window<br>and the skirting board.</mark><br><mark class="mb">Give the door a slow creak.</mark></div>
+<div class="sheet f" style="top:124px"><h3>Modeler</h3><div class="j">door, window, skirting board</div><div class="k mono">checks/models.md</div></div>
+<div class="sheet f" style="top:306px"><h3>Sound</h3><div class="j">door creak</div><div class="k mono">checks/sounds.md</div></div>
+</section>
+<section id="why"><div class="k" style="left:56px"><h2>Ready-made setup</h2><p>The same answers for both</p></div><div class="k" style="left:636px;width:524px"><h2>planfold</h2><p>Answers that come from your plan</p></div>
+<svg class="wire" viewBox="0 0 1200 676" fill="none" stroke-width="3"><path d="M608 48V628" stroke="var(--line)" stroke-width="2"/><path d="M182 214C182 264 262 250 262 300" stroke="var(--a)"/><path d="M454 214C454 264 374 250 374 300" stroke="var(--b)"/><path d="M759 214V300" stroke="var(--a)"/><path d="M1021 214V300" stroke="var(--b)"/></svg>
+<div class="pr" style="left:56px"><mark class="ma">Story game</mark></div><div class="pr" style="left:328px"><mark class="mb">Shop app</mark></div><div class="pr" style="left:633px"><mark class="ma">Story game</mark></div><div class="pr" style="left:895px"><mark class="mb">Shop app</mark></div>
+<div class="sheet f" style="left:118px;width:400px;height:328px;padding:24px 32px"><div class="n mono">requirements.md<br>architecture.md<br>roadmap.md<br>tasks.md</div><div class="a"><b>Agents</b>analyst, architect, developer</div></div>
+<div class="sheet f" style="left:636px"><div class="n mono">story.md<br>gameplay.md<br>look.md</div><div class="a"><b>Agents</b>modeling, sound</div></div>
+<div class="sheet f" style="left:898px"><div class="n mono">products.md<br>orders.md<br>payment.md</div><div class="a"><b>Agents</b>design, code</div></div>
 </section>
 <section id="update"><h2>Update planfold once. Old projects change only if you say so.</h2>
-<div class="sheet f" style="position:absolute;left:56px;top:190px;width:330px;height:136px"><div class="n">planfold</div><div class="d">on your computer</div><div class="mono" style="font-size:24px;margin-top:10px">1.3.0 → <b style="color:var(--a)">1.4.0</b></div></div>
+<div class="sheet f" style="position:absolute;left:56px;top:190px;width:330px;height:136px"><div class="n">planfold</div><div class="d">on your computer</div><div style="font-size:22px;margin-top:10px">old version → <b style="color:var(--a)">new version</b></div></div>
 <svg style="position:absolute;left:0;top:0;width:1200px;height:470px" viewBox="0 0 1200 470" fill="none" stroke-width="3"><path d="M386 230C480 230 480 176 578 176" stroke="var(--a)"/><path d="M386 286C480 286 480 340 578 340" stroke="var(--b)" stroke-dasharray="8 8"/></svg>
 <div style="position:absolute;left:596px;top:136px;width:540px;padding-left:22px;border-left:4px solid var(--a)"><b style="display:block;font-size:24px">New projects</b><span class="mut" style="font-size:20px;line-height:1.35">Start with the new rules.<br>You don't have to do anything.</span></div>
 <div style="position:absolute;left:596px;top:270px;width:540px;padding-left:22px;border-left:4px solid var(--b)"><b style="display:block;font-size:24px">Projects you already made</b><span class="mut" style="font-size:20px;line-height:1.35">Keep their own rules and keep working.<br>Want the new ones? Open the project, run<br><span class="mono" style="color:var(--b)">/planfold-update</span> and pick the changes.</span></div>
@@ -60,7 +82,6 @@ html:lang(zh-CN) body{font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC'
 <table><tr><th></th><th>Build the<br>lamp room</th><th>Research<br>real foghorns</th><th>Write<br>letter three</th></tr>
 <tr class="grp"><td colspan="4">What it reads</td></tr>
 <tr><td class="mono">story.md</td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="dot"></i></td></tr>
-<tr><td class="mono">gameplay.md</td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
 <tr><td class="mono">look.md</td><td><i class="dot"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
 <tr><td class="mono">sound.md</td><td><i class="no"></i></td><td><i class="dot"></i></td><td><i class="no"></i></td></tr>
 <tr><td class="mono">examples/lamp.png</td><td><i class="dot"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
@@ -68,14 +89,16 @@ html:lang(zh-CN) body{font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC'
 <tr><td><span class="mono">builder.md</span> <span class="mut">edit, run</span></td><td><i class="dot o"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
 <tr><td><span class="mono">researcher.md</span> <span class="mut">web search</span></td><td><i class="no"></i></td><td><i class="dot o"></i></td><td><i class="no"></i></td></tr>
 <tr><td><span class="mono">writer.md</span> <span class="mut">read, write</span></td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="dot o"></i><span class="new">new</span></td></tr>
-<tr class="grp"><td colspan="4">How hard it works, decided for each job</td></tr>
+<tr class="grp"><td colspan="4">What it checks when it is done</td></tr>
+<tr><td class="mono">checks/</td><td class="mono ck">models.md</td><td class="mono ck">sources.md</td><td class="mono ck">letters.md</td></tr>
+<tr class="grp"><td colspan="4">How hard it works, for example</td></tr>
 <tr><td class="mono">effort</td><td>medium</td><td>low</td><td>high</td></tr></table>
 <p class="mut" style="margin-top:20px;font-size:20px">No agent fits? The main agent writes one, tells you, and reuses it next time.</p>
 </section>
 <section id="sources"><h2>OpenAI and Anthropic describe the same ideas</h2>
 <div class="mut" style="position:absolute;left:56px;top:118px;font-size:20px">In planfold</div><div class="mut" style="position:absolute;left:644px;top:118px;font-size:20px">What they published</div>
 <div class="sheet f" style="top:156px"><div class="n">Short rules, separate topics</div><div class="d mono" style="font-size:18px;margin-top:6px">AGENTS.md  look.md  story.md</div></div>
-<div class="sheet f" style="top:304px"><div class="n">A fresh subagent for each job</div><div class="d" style="margin-top:6px">reads little, reports back briefly</div></div>
+<div class="sheet f" style="top:304px"><div class="n">Focused subagents</div><div class="d" style="margin-top:6px">one kind of work, a short report</div></div>
 <div class="sheet f" style="top:452px"><div class="n">New sessions that pick up the work</div><div class="d mono" style="font-size:18px;margin-top:6px">status.md  Git</div></div>
 <svg class="wire" viewBox="0 0 1200 610" fill="none" stroke-width="3"><path d="M476 212H620" stroke="var(--a)"/><path d="M476 360H620" stroke="var(--b)"/><path d="M476 508H620" stroke="var(--c)"/></svg>
 <div class="p" style="top:156px;border-left:4px solid var(--a)"><b>OpenAI<i>February 2026</i></b><span>Keeps AGENTS.md near 100 lines, as a table of contents for a folder of docs.</span></div>
@@ -83,19 +106,21 @@ html:lang(zh-CN) body{font-family:'Microsoft YaHei','PingFang SC','Noto Sans SC'
 <div class="p" style="top:452px;border-left:4px solid var(--c)"><b>Anthropic<i>November 2025</i></b><span>Each new session reads a progress file and the Git history, then does one feature.</span></div>
 </section>
 <section id="cost"><h2>Claude Code example: tokens loaded before a subagent starts</h2>
-<div class="row"><div class="l">general-purpose<small>everything loaded</small></div><div class="bw"><div class="bar" style="width:660px"></div>67,568</div></div>
-<div class="row"><div class="l">Own tool list<small><span class="mono">tools:</span></small></div><div class="bw"><div class="bar" style="width:119px"></div>12,167</div></div>
-<div class="row"><div class="l">Own rules too<small class="mono">omitClaudeMd: true</small></div><div class="bw"><div class="bar" style="width:78px"></div>7,989</div></div>
+<div class="row"><div class="l">Default subagent<small>everything loaded</small></div><div class="bw"><div class="bar" style="width:660px"></div>67,568</div></div>
+<div class="row"><div class="l">Lean agent<small>only the tools it needs</small></div><div class="bw"><div class="bar" style="width:119px"></div>12,167</div></div>
+<div class="row"><div class="l">Leaner still<small>only the rules it needs, too</small></div><div class="bw"><div class="bar" style="width:78px"></div>7,989</div></div>
 </section>
-<section id="batch"><h2>Small jobs are cheaper in one message</h2>
+<section id="batch"><h2>Give similar small jobs together</h2>
 <p class="mut" style="margin-top:12px;font-size:20px"><i class="key s1"></i>startup <i class="key s2" style="margin-left:24px"></i>work <span style="margin-left:24px">Example numbers, in thousands of tokens</span></p>
-<div class="row"><div class="l">Three messages<small>door, window, skirting</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:100px">5</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">36</span></div></div>
-<div class="row"><div class="l">One message<small>all three together</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s2" style="width:100px">5</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">20</span></div></div>
+<div class="row"><div class="l">Three messages<small>three starts</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:100px">5</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">36</span></div></div>
+<div class="row"><div class="l">One message<small>one start</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s2" style="width:100px">5</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">20</span></div></div>
 </section>
 <script src="lang.js"></script>
 <script>const q=new URLSearchParams(location.search);document.documentElement.dataset.t=q.get('t');const f=document.getElementById(q.get('f')),L=(window.LANG||{})[q.get('l')];
 if(L){document.documentElement.lang=q.get('l');let h=f.innerHTML;for(const k in L)h=h.split(k).join(L[k]);f.innerHTML=h}
-f.style.display='block';
+f.style.display='block';if(q.get('s')){document.body.className='social';const P=f.querySelectorAll('.wire path');f.querySelector('svg').setAttribute('viewBox','0 0 1280 640');[[580,268,245],[520,404,365],[480,540,485]].forEach(([x,y,t],i)=>{f.querySelectorAll('.f')[i].style.top=t-53+'px';P[i].setAttribute('d',`M${x} ${y}C650 ${y} 640 ${t} 726 ${t}`)})}
+// each line starts where its marked sentence ends
+if(f.id==='give')document.fonts.ready.then(()=>{const b=f.getBoundingClientRect(),C=f.querySelectorAll('.f');f.querySelectorAll('mark').forEach((m,i)=>{const r=m.getClientRects()[0],c=C[i].getBoundingClientRect(),x=r.right-b.left+14,y=r.top+r.height/2-b.top,X=c.left-b.left,Y=c.top+c.height/2-b.top,h=(x+X)/2;f.querySelectorAll('.wire path')[i].setAttribute('d',`M${x} ${y}C${h} ${y} ${h} ${Y} ${X} ${Y}`)})});
 // translated sentences have other lengths: start each line where its sentence ends
 if(L&&f.id==='hero')document.fonts.ready.then(()=>{const b=f.getBoundingClientRect(),P=f.querySelectorAll('.wire path');
 f.querySelectorAll('.say').forEach((e,i)=>{const r=document.createRange();r.selectNodeContents(e);const m=e.querySelector('mark').getBoundingClientRect(),

@@ -4,7 +4,7 @@
 
 **Claude Code** ve **Codex**'te denendi. [Beş araç daha](#hangi-araçlarda-çalışıyor) belgelerine göre destekliyor ama henüz denenmedi.
 
-[Kurulum](#kurulum) · [Nasıl kullanılır](#nasıl-kullanılır) · [Güncelleme](#güncelleme) · [Bilmende fayda var](#bilmende-fayda-var)
+[Neden planfold](#neden-planfold) · [Kurulum](#kurulum) · [Nasıl kullanılır](#nasıl-kullanılır) · [Nasıl iş verilir](#nasıl-iş-verilir) · [Güncelleme](#güncelleme) · [Bilmende fayda var](#bilmende-fayda-var)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tr/hero-dark.png">
@@ -14,6 +14,26 @@
 Büyük bir projeyi önce yapay zekayla konuşup planlıyorsun. Plan oturunca aynı sohbette planfold'u çalıştırıyorsun. Sana bir proje klasörü kuruyor: neye karar verdin, neyi neden istemedin, neler hâlâ belirsiz ve yapay zeka bu projede nasıl çalışacak.
 
 Oyun ya da uygulama gibi çok oturum süren projeler için yapıldı. Küçük bir iş için buna gerek yok, doğrudan iste.
+
+## Neden planfold?
+
+Yapay zekayla proje kurmak için hazırlanmış birçok düzen, cevaplar baştan doldurulmuş halde gelir: hangi dosyalar açılacak, içlerine ne yazılacak, hangi ajanlar çalışacak, hangi adımlar izlenecek. Hikayeli bir oyun da bir mağaza uygulaması da aynı kalıpla başlar. Yeni yapay zeka modelleri yazılı talimata çok sadık kaldığı için, projene gerekmeyen dosyaları doldurup gereksiz adımları da uygulayabilir.
+
+**planfold senin planından başlar.** Yapay zeka neye karar verdiğini okur, bu projeye hangi dosyaların, ajanların ve kontrollerin gerektiğini kendisi seçer. Dosyaları oluşturmadan önce sana gösterir, sen onaylarsın.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/tr/why-dark.png">
+  <img alt="Hikayeli oyun ve mağaza uygulaması iki ayrı yolla kuruluyor. Hazır düzende ikisi de aynı dosyaları ve analist, mimar, geliştirici ajanlarını alıyor. planfold'da oyuna hikaye.md, oynanis.md, gorunum.md ile model ve ses ajanları, mağazaya urunler.md, siparis.md, odeme.md ile tasarım ve kod ajanları çıkıyor." src="images/tr/why-light.png">
+</picture>
+
+|  | Hazır düzen | planfold |
+| --- | --- | --- |
+| **Dosyalar** | Her projeye aynı liste | Senin planından seçilir |
+| **Ajanlar** | Baştan belli roller | İş gerektirince yazılır |
+| **Kontroller** | Her işte aynı adımlar | Yalnız bu işin bozabileceği şeyler |
+| **Proje büyüyünce** | Düzeni sen uyarlarsın | Ajan yeni dosya önerir, eskisini böler ya da kaldırır; sen onaylarsın |
+
+planfold'un da temel kuralları var ve dört dosya her projede aynı: `AGENTS.md`, `CLAUDE.md`, `plan.md`, `status.md`. Kurallar ajana neye karar vermesi gerektiğini söyler, cevabı ona bırakır. Bütün projelerin birbirinin aynısı olsun istiyorsan hazır bir düzen sana daha uygun olabilir.
 
 ## Kurulum
 
@@ -125,7 +145,9 @@ Hazır bir dosya listesi yok. Bulmaca oyununda `bulmacalar.md`, uygulamada `ekra
 
 Türkçe konuşuyorsan dosyaların içi de Türkçe yazılır.
 
-### 3. Çalış
+Üçüncü ve dördüncü adım projenin günlük işleyişi. İkisi de sıradaki bölümde.
+
+## Nasıl iş verilir
 
 Aracını **yeni klasörde** aç ve yaz:
 
@@ -133,19 +155,60 @@ Aracını **yeni klasörde** aç ve yaz:
 status.md'yi oku, sıradaki işle başlayalım.
 ```
 
-Seninle konuşan ana ajan işi alt ajanlara dağıtır, sonucu açıp kontrol eder. Her alt ajanın hangi dosyaları okuyacağına, hangi araçları kullanacağına ve ne kadar uğraşacağına işe göre kendisi karar verir. Görünüşe ve hisse sen karar verirsin. Beğendiğin görüntüler `examples/` klasörüne girer, sonraki ajanlar neyin doğru olduğunu oradan görür.
+**Küçük işleri tek mesajda topla.** Aynı türden işleri tek ajan yapar, böylece açılış maliyetini bir kez ödersin. Farklı türden işler farklı ajanlara gider, birbirini beklemiyorlarsa aynı anda yapılır.
 
-### 4. Oturum değiştir
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/tr/give-dark.png">
+  <img alt="Tek mesajda kapı, pencere, süpürgelik ve ağır bir kapı gıcırtısı isteniyor. Model ajanı üç modeli yapıp yalnız checks/modeller.md dosyasına, ses ajanı gıcırtıyı yapıp yalnız checks/sesler.md dosyasına göre kontrol ediyor." src="images/tr/give-light.png">
+</picture>
 
-İki üç iş bitince ajan kararları dosyalara yazar, Git'e kaydeder ve yeni oturum açmanı önerir. Yeni oturuma yazacağın ilk cümleyi de verir. Böylece sohbet uzayıp ağırlaşmaz.
+**Ne istediğini ve nasıl hissettirmesi gerektiğini söyle.** Adımları ajana bırak. Senin için önemli bir adım varsa onu da yaz.
 
-### Proje kuralları ne yapıyor
+**Ufak bir düzeltme mi var?** Hemen ve aynı ajana yaptır, çünkü işi hâlâ hatırlıyor:
 
+```text
+Kapı kolunu aynı alt ajan biraz aşağı alsın. Gerisi aynı kalsın.
+```
+
+**Büyük, yeni bir iş mi?** Tek başına ver, yeni bir ajan alsın. Uzun süredir çalışan ajan her adımda bütün geçmişini yeniden okur.
+
+Ana ajan her sonucu açıp kontrol eder. Görünüşe ve hisse sen karar verirsin. Beğendiğin görüntüler `examples/` klasörüne girer, sonraki ajanlar neyin doğru olduğunu oradan görür. Aracında alt ajan yoksa işi ana ajan kendisi yapar.
+
+### Ne zaman yeni oturum açılır
+
+Sohbet uzadıkça eski kararları takip etmek zorlaşır. İki üç büyük iş bitince ajan kararları dosyalara yazar, Git'e kaydeder ve yeni oturuma yazacağın ilk cümleyi verir. Yeni oturumu aç ve onu yapıştır.
+
+## Proje kuralları ne yapıyor
+
+- Ajan işin gerektirdiğini yapar ve durur. Yalnız garanti olsun diye kontrol, dosya ya da tur eklemez.
+- Bir alt ajan takılırsa aynı işi olduğu gibi yeniden vermez. Nedenini bulur, sonra yolu değiştirir ya da sana sorar.
 - Ajan sana sormadan alt ajan başlatabilir ve ilerlemeyi bilgisayarında Git'e kaydeder. GitHub'a göndermez.
 - Büyük çalışma dosyaları `raw/` klasörüne girer, Git'e girmez. **O klasörü kendin yedekle.**
 - Her kuralı plan yaparken ya da sonra `AGENTS.md` içinde değiştirebilirsin.
 
 Kuralların tamamı [burada](skills/planfold/assets/AGENTS.md) (İngilizce).
+
+## Daha hafif alt ajanlar
+
+Normal bir alt ajan, işe başlamadan önce bağlı olan her şeyi yükler. planfold ana ajana, yalnız gereken araçları taşıyan hafif ajanlar yazdırır. Benim bir oyun projemde, Claude Code'da ölçtüğüm fark:
+
+| | İşe başlamadan yüklenen |
+| --- | --- |
+| Normal alt ajan | 67.568 token |
+| Hafif ajan | 7.989 token |
+
+O projede 12 MCP sunucusu bağlıydı, sende sayılar farklı çıkar. Codex'te kazanç daha az: küçük bir denemede 24.236'dan 18.362'ye indi.
+
+Ölçümün ayrıntısı [burada](docs/token-usage.md), kendi projende ölçmek ve ana oturumu hafifletmek için gerekenler [burada](docs/claude-code.md) (İngilizce).
+
+### OpenAI ve Anthropic aynı fikirleri anlatıyor
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/tr/sources-dark.png">
+  <img alt="planfold'un üç alışkanlığı ve her birinin yayımlanmış kaynağı. Kısa kurallar ve ayrı konu dosyaları: OpenAI, Şubat 2026. Tek işe odaklı alt ajanlar: Anthropic, Eylül 2025. İşi devralan yeni oturumlar: Anthropic, Kasım 2025." src="images/tr/sources-light.png">
+</picture>
+
+Yazıların aslı (İngilizce): [Harness engineering](https://openai.com/index/harness-engineering) (OpenAI), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) ve [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (Anthropic). planfold'u bu şirketler yapmadı, denemedi ve onaylamadı. Fikirleri bu şekilde birleştirmek planfold'un kendi tercihi.
 
 ## Güncelleme
 
@@ -168,19 +231,6 @@ Kendi yazdığın kurallara sormadan dokunmaz. Planına, konu dosyalarına ve pr
 Hiçbirini seçmezsen kuralların aynı kalır. Yalnız `AGENTS.md`'nin son satırına neyi geçtiğini not eder, bunu da Git'e kaydeder. Böylece aynı şeyi tekrar sormaz.
 
 Her sürümde ne değiştiği [CHANGELOG.md](CHANGELOG.md) dosyasında (İngilizce).
-
-## Daha hafif alt ajanlar
-
-Normal bir alt ajan, işe başlamadan önce bağlı olan her şeyi yükler. planfold ana ajana, yalnız gereken araçları taşıyan hafif ajanlar yazdırır. Benim bir oyun projemde, Claude Code'da ölçtüğüm fark:
-
-| | İşe başlamadan yüklenen |
-| --- | --- |
-| Normal alt ajan | 67.568 token |
-| Hafif ajan | 7.989 token |
-
-O projede 12 MCP sunucusu bağlıydı, sende sayılar farklı çıkar. Codex'te kazanç daha az: küçük bir denemede 24.236'dan 18.362'ye indi.
-
-Ölçümün ayrıntısı [burada](docs/token-usage.md), kendi projende ölçmek ve ana oturumu hafifletmek için gerekenler [burada](docs/claude-code.md) (İngilizce).
 
 ## Bilmende fayda var
 

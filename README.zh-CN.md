@@ -4,7 +4,7 @@
 
 已在 **Claude Code** 和 **Codex** 中测试。[另外五个工具](#支持哪些工具)按文档也应该可用。
 
-[安装](#安装) · [怎么用](#怎么用) · [更新](#更新) · [值得知道](#值得知道)
+[为什么选 planfold](#为什么选-planfold) · [安装](#安装) · [怎么用](#怎么用) · [怎么布置任务](#怎么布置任务) · [更新](#更新) · [值得知道](#值得知道)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/zh-CN/hero-dark.png">
@@ -16,6 +16,26 @@
 它适合需要很多个会话才能完成的项目，比如游戏或应用。小任务不需要它，直接提要求就行。
 
 > 本页由 AI 翻译。如果发现错误或不自然的地方，欢迎[提交 issue](https://github.com/draysaible/planfold/issues) 或 pull request。
+
+## 为什么选 planfold
+
+很多 AI 项目模板一开始就把答案填好了：要建哪些文件、每个文件写什么、用哪些代理、按什么步骤做。剧情游戏和商店应用用的是同一套模板。新的 AI 模型会严格遵循书面指令，所以项目并不需要的文件和步骤，它们也可能照做。
+
+**planfold 从你的计划出发。** AI 读取你做过的决定，再选择这个项目需要的文件、代理和检查。创建之前，它会先把文件列给你看，由你确认。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/zh-CN/why-dark.png">
+  <img alt="用两种方式搭建剧情游戏和商店应用。使用现成模板时，两者得到相同的文件，以及分析师、架构师、开发者代理。使用 planfold 时，游戏得到 story.md、gameplay.md、look.md 和建模、声音代理，商店得到 products.md、orders.md、payment.md 和设计、代码代理。" src="images/zh-CN/why-light.png">
+</picture>
+
+|  | 现成模板 | planfold |
+| --- | --- | --- |
+| **文件** | 每个项目都用同一份清单 | 根据你的计划选择 |
+| **代理** | 预先定好的角色 | 工作需要时才编写 |
+| **检查** | 每个任务走同样的步骤 | 只查这个任务可能弄坏的部分 |
+| **项目变大时** | 由你调整模板 | AI 建议新建、拆分或删除文件，由你确认 |
+
+planfold 也有基本规则，而且每个项目都有四个相同的文件：`AGENTS.md`、`CLAUDE.md`、`plan.md` 和 `status.md`。规则告诉 AI 需要决定什么，答案由它来定。如果你希望所有项目都长得一样，现成模板可能更适合你。
 
 ## 安装
 
@@ -129,7 +149,9 @@ Saltlight/
 
 如果你用中文交流，文件内容也会用中文写。
 
-### 3. 开始工作
+第 3 步和第 4 步就是日常工作，下一节会一起说明。
+
+## 怎么布置任务
 
 在**新文件夹**里打开你的工具，输入：
 
@@ -137,19 +159,60 @@ Saltlight/
 读一下 status.md，我们从下一个任务开始。
 ```
 
-和你对话的主代理会把工作分给子代理，然后打开结果进行检查。每个子代理读哪些文件、用哪些工具、投入多少精力，都由主代理根据任务决定。外观和手感由你来判断。你认可的画面会存进 `examples/`，之后的子代理就能看到什么样才算对。
+**把几个小任务放进同一条消息。** 同类任务由同一个代理完成，启动开销只付一次。不同类型的任务会交给不同的代理，互不依赖时就同时进行。
 
-### 4. 换新会话
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/zh-CN/give-dark.png">
+  <img alt="一条消息同时要求做门、窗、踢脚线和缓慢的开门吱呀声。建模代理负责三个模型，只按 checks/models.md 检查；声音代理负责吱呀声，只按 checks/sounds.md 检查。" src="images/zh-CN/give-light.png">
+</picture>
 
-做完两三个任务后，代理会把决定写进文件、提交到 Git，并建议你打开新会话，同时给你新会话里要输入的第一句话。这样对话就不会越来越长、越来越重。
+**说清楚你想要什么、想要什么感觉。** 步骤交给代理决定，除非某一步对你很重要。
 
-### 项目规则会做什么
+**只是小修改？** 马上提出来，并让同一个代理去改，因为它还记得这个任务：
 
+```text
+让同一个子代理把门把手稍微调低一点，其他不变。
+```
+
+**新的大任务？** 单独布置，让一个新代理来做。运行了很久的代理，每一步都要重读自己的全部历史。
+
+主代理会打开每个结果进行检查，外观和手感由你来判断。你认可的画面会存进 `examples/`，之后的子代理就能看到什么样才算对。如果你的工具没有子代理，主代理会自己完成工作。
+
+### 什么时候换新会话
+
+对话越长，之前的决定就越难记清。做完两三个较大的任务后，代理会把决定写进文件、提交到 Git，并给你新会话的第一句话。打开新会话，粘贴进去就行。
+
+## 项目规则会做什么
+
+- 代理做完任务需要的事就停下，不会只为保险而多加检查、文件或返工轮次。
+- 如果子代理卡住了，代理不会把同一个任务原样再发一遍，而是先找出原因，再换个做法或来问你。
 - 代理可以不经询问就启动子代理，并把进度提交到你电脑上的 Git。它不会推送到 GitHub。
 - 大型工作文件放在 `raw/` 里，不进入 Git。**请自行备份这个文件夹。**
 - 任何规则都可以在规划时修改，也可以之后在 `AGENTS.md` 里修改。
 
 完整规则见[这里](skills/planfold/assets/AGENTS.md)（英文）。
+
+## 更轻的子代理
+
+普通子代理在开始工作之前，会加载所有已连接的东西。planfold 让主代理编写只带必要工具的轻量代理。这是我在自己的一个游戏项目里用 Claude Code 测到的差别：
+
+| | 开始工作前加载的量 |
+| --- | --- |
+| 普通子代理 | 67,568 token |
+| 轻量代理 | 7,989 token |
+
+那个项目连接了 12 个 MCP 服务器，你的数字会不一样。在 Codex 中节省得少一些：一次小测试里从 24,236 降到 18,362。
+
+测量细节见[这里](docs/token-usage.md)，如何在自己的项目里测量、怎样让主会话更轻见[这里](docs/claude-code.md)（英文）。
+
+### OpenAI 和 Anthropic 也讲过同样的思路
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/zh-CN/sources-dark.png">
+  <img alt="planfold 的三个做法，各自对应一篇公开文章。简短的规则加独立的主题文件：OpenAI，2026 年 2 月。专注的子代理：Anthropic，2025 年 9 月。能接着做的新会话：Anthropic，2025 年 11 月。" src="images/zh-CN/sources-light.png">
+</picture>
+
+原文（英文）：[Harness engineering](https://openai.com/index/harness-engineering)（OpenAI）、[Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) 和 [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)（Anthropic）。这两家公司没有开发、测试或认可 planfold，把这些思路这样组合起来是 planfold 自己的做法。
 
 ## 更新
 
@@ -172,19 +235,6 @@ Saltlight/
 如果一条都不要，你的规则保持不变。它只会在 `AGENTS.md` 的最后一行记下你跳过了什么，并提交到 Git，这样就不会再问同样的问题。
 
 每个版本的变化见 [CHANGELOG.md](CHANGELOG.md)（英文）。
-
-## 更轻的子代理
-
-普通子代理在开始工作之前，会加载所有已连接的东西。planfold 让主代理编写只带必要工具的轻量代理。这是我在自己的一个游戏项目里用 Claude Code 测到的差别：
-
-| | 开始工作前加载的量 |
-| --- | --- |
-| 普通子代理 | 67,568 token |
-| 轻量代理 | 7,989 token |
-
-那个项目连接了 12 个 MCP 服务器，你的数字会不一样。在 Codex 中节省得少一些：一次小测试里从 24,236 降到 18,362。
-
-测量细节见[这里](docs/token-usage.md)，如何在自己的项目里测量、怎样让主会话更轻见[这里](docs/claude-code.md)（英文）。
 
 ## 值得知道
 

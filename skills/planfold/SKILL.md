@@ -33,6 +33,8 @@ Every project has:
 
 Topic files come out of the plan. A topic becomes a file only if there is a decision or a serious open question about it. For example `story.md` and `characters.md` in a story game, `puzzles.md` in a puzzle game. The rest are added as the project moves along.
 
+Don't create agent files or the `checks/` folder now; the main agent adds them when the work needs them.
+
 ## 3. Write
 
 Every topic file follows this layout. Leave out headings that would be empty:

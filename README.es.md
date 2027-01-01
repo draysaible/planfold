@@ -4,7 +4,7 @@
 
 Probada en **Claude Code** y **Codex**. Debería funcionar también en [otras cinco herramientas](#dónde-funciona).
 
-[Instalación](#instalación) · [Cómo se usa](#cómo-se-usa) · [Actualizar](#actualizar) · [Conviene saber](#conviene-saber)
+[Por qué planfold](#por-qué-planfold) · [Instalación](#instalación) · [Cómo se usa](#cómo-se-usa) · [Cómo dar tareas](#cómo-dar-tareas) · [Actualizar](#actualizar) · [Conviene saber](#conviene-saber)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/es/hero-dark.png">
@@ -16,6 +16,26 @@ Primero hablas de un proyecto grande con la IA. Cuando el plan está claro, ejec
 Está pensada para proyectos que llevan muchas sesiones, como un juego o una aplicación. Para algo pequeño no hace falta: pídelo directamente.
 
 > Esta página está traducida con IA. Si ves un error o algo que suene raro, [abre un issue](https://github.com/draysaible/planfold/issues) o envía un pull request.
+
+## ¿Por qué planfold?
+
+Muchas plantillas para proyectos con IA ya vienen con las respuestas puestas: qué archivos crear, qué va en cada uno, qué agentes usar, qué pasos seguir. Un juego narrativo y una tienda empiezan con la misma plantilla. Los nuevos modelos de IA siguen muy de cerca las instrucciones escritas, así que también pueden rellenar archivos y seguir pasos que tu proyecto no necesita.
+
+**planfold parte de tu plan.** La IA lee lo que decidiste y elige los archivos, agentes y comprobaciones que necesita este proyecto. Antes de crear los archivos te los muestra y tú los apruebas.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/es/why-dark.png">
+  <img alt="Un juego narrativo y una tienda, preparados de dos maneras. Con una plantilla fija, ambos reciben los mismos archivos y los agentes analista, arquitecto y desarrollador. Con planfold, el juego recibe historia.md, jugabilidad.md y aspecto.md con agentes de modelado y sonido, y la tienda productos.md, pedidos.md y pagos.md con agentes de diseño y código." src="images/es/why-light.png">
+</picture>
+
+|  | Plantilla fija | planfold |
+| --- | --- | --- |
+| **Archivos** | La misma lista para cada proyecto | Elegidos según tu plan |
+| **Agentes** | Roles ya definidos | Se escriben cuando el trabajo los necesita |
+| **Comprobaciones** | Los mismos pasos en cada tarea | Solo lo que esta tarea podría romper |
+| **Cuando el proyecto crece** | Tú adaptas la plantilla | La IA propone crear, dividir o quitar archivos y tú lo apruebas |
+
+planfold también tiene reglas básicas, y cuatro archivos son iguales en todos los proyectos: `AGENTS.md`, `CLAUDE.md`, `plan.md` y `status.md`. Las reglas dicen qué tiene que decidir la IA y le dejan la respuesta. Si quieres que todos tus proyectos sean iguales, quizá te convenga más una plantilla fija.
 
 ## Instalación
 
@@ -129,7 +149,9 @@ No hay una lista fija. Un juego de puzles tendrá `puzles.md`; una aplicación, 
 
 Si hablas en español, el contenido de los archivos también se escribe en español.
 
-### 3. Trabaja
+Los pasos 3 y 4 son el trabajo de cada día. La siguiente sección explica los dos.
+
+## Cómo dar tareas
 
 Abre tu herramienta **en la carpeta nueva** y escribe:
 
@@ -137,19 +159,60 @@ Abre tu herramienta **en la carpeta nueva** y escribe:
 Lee status.md y empecemos con la siguiente tarea.
 ```
 
-El agente principal, el que habla contigo, reparte el trabajo entre subagentes y luego abre y revisa el resultado. Según la tarea, decide qué archivos lee cada uno, qué herramientas usa y cuánto se esfuerza. El aspecto y las sensaciones los juzgas tú. Las imágenes que apruebas se guardan en `examples/`, para que los siguientes subagentes vean qué es lo correcto.
+**Junta varias tareas pequeñas en un mensaje.** Las del mismo tipo las hace un solo agente, así que el arranque se paga una vez. Las de distinto tipo van a agentes distintos, a la vez si no dependen unas de otras.
 
-### 4. Cambia de sesión
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/es/give-dark.png">
+  <img alt="Un solo mensaje pide una puerta, una ventana, un zócalo y un chirrido lento. El agente de modelado hace los tres modelos y solo comprueba checks/modelos.md. El de sonido hace el chirrido y solo comprueba checks/sonidos.md." src="images/es/give-light.png">
+</picture>
 
-Tras dos o tres tareas, el agente anota las decisiones en los archivos, hace un commit en Git y te propone abrir una sesión nueva. También te da la primera frase que debes escribir en ella. Así el chat no crece sin parar.
+**Di qué quieres y qué sensación debe dar.** Deja los pasos al agente, salvo que alguno te importe.
 
-### Qué hacen las reglas del proyecto
+**¿Una corrección pequeña?** Pídela enseguida y al mismo agente, que aún recuerda la tarea:
 
+```text
+Que el mismo subagente baje un poco la manilla de la puerta. Lo demás, igual.
+```
+
+**¿Una tarea nueva y grande?** Dala sola, para que la haga un agente nuevo. Un agente que lleva mucho tiempo trabajando relee todo su historial en cada paso.
+
+El agente principal abre y revisa cada resultado. El aspecto y las sensaciones los juzgas tú. Las imágenes que apruebas se guardan en `examples/`, para que los siguientes subagentes vean qué es lo correcto. Si tu herramienta no tiene subagentes, el agente principal hace el trabajo.
+
+### Cuándo abrir una sesión nueva
+
+Cuanto más crece un chat, más cuesta tener presentes las decisiones anteriores. Tras dos o tres tareas grandes, el agente anota las decisiones, hace un commit en Git y te da la primera frase para la sesión nueva. Ábrela y pégala.
+
+## Qué hacen las reglas del proyecto
+
+- El agente hace lo que la tarea necesita y se detiene. No añade comprobaciones, archivos ni rondas solo por si acaso.
+- Si un subagente se atasca, el agente no le vuelve a dar la misma tarea tal cual. Busca la causa y luego cambia de enfoque o te pregunta.
 - El agente puede iniciar subagentes sin preguntarte y guarda el avance en commits de Git en tu ordenador. No lo sube a GitHub.
 - Los archivos de trabajo grandes van a `raw/`, fuera de Git. **Haz tú la copia de seguridad de esa carpeta.**
 - Puedes cambiar cualquier regla al planificar o más tarde en `AGENTS.md`.
 
 Las reglas completas están [aquí](skills/planfold/assets/AGENTS.md) (en inglés).
+
+## Subagentes más ligeros
+
+Un subagente normal carga todo lo que tengas conectado antes de empezar a trabajar. planfold hace que el agente principal escriba agentes ligeros, solo con las herramientas necesarias. Esta es la diferencia que medí con Claude Code en uno de mis juegos:
+
+| | Cargado antes de empezar |
+| --- | --- |
+| Subagente normal | 67.568 tokens |
+| Agente ligero | 7.989 tokens |
+
+Ese proyecto tenía 12 servidores MCP conectados; tus cifras serán distintas. En Codex se ahorra menos: en una prueba pequeña bajó de 24.236 a 18.362.
+
+Los detalles de la medición están [aquí](docs/token-usage.md); cómo medirlo en tu proyecto y aligerar la sesión principal, [aquí](docs/claude-code.md) (en inglés).
+
+### OpenAI y Anthropic describen las mismas ideas
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/es/sources-dark.png">
+  <img alt="Tres hábitos de planfold, cada uno unido a una fuente publicada. Reglas cortas y temas en archivos aparte: OpenAI, febrero de 2026. Subagentes centrados en una tarea: Anthropic, septiembre de 2025. Sesiones nuevas que retoman el trabajo: Anthropic, noviembre de 2025." src="images/es/sources-light.png">
+</picture>
+
+Los originales (en inglés): [Harness engineering](https://openai.com/index/harness-engineering) (OpenAI), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) y [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (Anthropic). Ninguna de las dos empresas ha creado, probado ni avalado planfold, y la forma de combinar estas ideas es propia.
 
 ## Actualizar
 
@@ -172,19 +235,6 @@ No cambia sin preguntar las reglas que escribiste tú. No toca nunca tu plan, tu
 Si no aceptas ninguna, tus reglas siguen igual. Solo anota en la última línea de `AGENTS.md` lo que omitiste y hace un commit con eso, para no volver a preguntarlo.
 
 Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md) (en inglés).
-
-## Subagentes más ligeros
-
-Un subagente normal carga todo lo que tengas conectado antes de empezar a trabajar. planfold hace que el agente principal escriba agentes ligeros, solo con las herramientas necesarias. Esta es la diferencia que medí con Claude Code en uno de mis juegos:
-
-| | Cargado antes de empezar |
-| --- | --- |
-| Subagente normal | 67.568 tokens |
-| Agente ligero | 7.989 tokens |
-
-Ese proyecto tenía 12 servidores MCP conectados; tus cifras serán distintas. En Codex se ahorra menos: en una prueba pequeña bajó de 24.236 a 18.362.
-
-Los detalles de la medición están [aquí](docs/token-usage.md); cómo medirlo en tu proyecto y aligerar la sesión principal, [aquí](docs/claude-code.md) (en inglés).
 
 ## Conviene saber
 

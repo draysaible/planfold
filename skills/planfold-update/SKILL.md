@@ -63,7 +63,7 @@ Show a short numbered list: what each change does for this project, in a sentenc
 ## 4. Write what they chose
 
 - Change only the chosen rules in `AGENTS.md`, in the language of that file. Keep everything else word for word, including the title, the project's own rules and "Specific to this project".
-- Don't touch `plan.md`, `status.md`, topic files, `examples/` or the work itself.
+- Don't touch `plan.md`, `status.md`, topic files, `checks/`, `examples/` or the work itself.
 - If a chosen rule affects the project's existing agent files, show which ones and ask separately.
 - Make the last line `<!-- planfold <new version> -->`. If they turned something down, add it in a few words, so it isn't offered again: `<!-- planfold 1.3.0 · skipped: visual examples rule -->`. Do this even if they turned everything down.
 - Commit only the files you changed, as one commit, so it can be undone in one step. Leave other uncommitted work out of it. If `AGENTS.md` itself already had uncommitted changes, ask before you start. If the folder doesn't use Git, skip this. If Git has no name and email set, ask the user which to use; don't make them up.

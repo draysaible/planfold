@@ -4,7 +4,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/update-dark.png">
-  <img alt="You update planfold on your computer once, for example from 1.3.0 to 1.4.0. New projects start with the new rules. Projects you already made keep their own rules until you open one and run /planfold-update, where you pick the changes." src="../images/update-light.png">
+  <img alt="You update planfold on your computer once. New projects start with the new rules. Projects you already made keep their own rules until you open one and run /planfold-update, where you pick the changes." src="../images/update-light.png">
 </picture>
 
 Each project has its own copy of the rules, so it only changes when you approve it. With the optional [planfold-update add-on](../README.md#install), one command takes care of both planfold and your projects.

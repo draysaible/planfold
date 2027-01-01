@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/cost-dark.png">
-  <img alt="Tokens loaded before work starts. general-purpose: 67,568. With its own tool list: 12,167. With omitClaudeMd as well: 7,989." src="../images/cost-light.png">
+  <img alt="Tokens loaded before work starts. Default subagent: 67,568. With only the tools it needs: 12,167. With only the rules it needs as well: 7,989." src="../images/cost-light.png">
 </picture>
 
 Measured in Claude Code, in one of my own game projects, in the desktop app with 12 MCP servers connected. Your numbers will differ. The 67,568 tokens were roughly:
