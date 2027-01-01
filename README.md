@@ -173,14 +173,6 @@ Every new subagent pays the startup cost again. This one is in your hands:
 | A small fix right after a job | Say so straight away and ask for the same subagent: "Have the same subagent lower the door handle." |
 | A big or different job | Let a new subagent start. A long-running one rereads its whole history at every step, which soon costs more than a fresh start. |
 
-## Good to know
-
-- planfold runs only when you type it. Claude can't start it by itself.
-- It never overwrites an existing file and never pushes to GitHub.
-- It writes the files in the language you are speaking.
-- Large working files go into `raw/`, which stays out of Git. Back that folder up yourself.
-- Everything it sets up is plain text. To change how a project works, edit its `AGENTS.md`.
-
 ## Optional: make your main session lighter too
 
 Your subagents are already lean. Your main session still loads every skill and MCP server you have installed, including ones this project never uses. To clean that up, paste this in your project folder:
@@ -202,6 +194,14 @@ After I approve:
   /mcp, which only affects this project.
 - Make sure .claude/settings.local.json is in .gitignore.
 ```
+
+## Good to know
+
+- planfold runs only when you type it. Claude can't start it by itself.
+- It never overwrites an existing file and never pushes to GitHub.
+- It writes the files in the language you are speaking.
+- Large working files go into `raw/`, which stays out of Git. Back that folder up yourself.
+- Everything it sets up is plain text. To change how a project works, edit its `AGENTS.md`.
 
 ## License
 
