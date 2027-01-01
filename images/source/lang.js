@@ -1,0 +1,42 @@
+// Translations of the text in figures.html, used with ?l=<language>. Keys must match the HTML exactly.
+window.LANG = {
+  tr: {
+    "Talk a big project through. Fold the plan into files.": "Büyük projeyi önce konuş. Sonra planı dosyalara çevir.",
+    // where the three lines start, moved to the end of the translated sentences
+    "M540 268C640 268 655 238 730 238": "M440 266C580 266 600 238 730 238",
+    "M480 404C640 404 655 350 730 350": "M502 402C630 402 645 350 730 350",
+    "M440 540C640 540 655 462 730 462": "M284 538C560 538 590 462 730 462",
+    "<b>You</b>": "<b>Sen</b>",
+    "The keeper is the only person we ever see.": "Ekranda yalnız bekçiyi görüyoruz.",
+    "The rest arrives in letters.": "Diğer herkes mektupla geliyor.",
+    "No jump scares.": "Ani korkutma olmasın.",
+    "They'd ruin the quiet.": "Sessizliği bozar.",
+    "At night the lamp is the only light.": "Gece tek ışık fener.",
+    "story.md": "hikaye.md",
+    "gameplay.md": "oynanis.md",
+    "look.md": "gorunum.md",
+    "Decisions: one visible character": "Kararlar: görünen tek kişi bekçi",
+    "Avoid: jump scares, they break the quiet": "Kaçın: ani korkutma, sessizliği bozar",
+    "Decisions: lamp is the only night light": "Kararlar: gece tek ışık fener",
+    "You run it once. After that, the project's own files take over.": "Bir kez çalıştırıyorsun. Gerisini projenin dosyaları yürütüyor.",
+    "<h3>Talk</h3>": "<h3>Konuş</h3>",
+    "Plan in a normal chat. The skill isn't running yet.": "Normal bir sohbette planla. Skill henüz çalışmıyor.",
+    "You argue, change your mind, decide.": "Tartışır, fikir değiştirir, karar verirsin.",
+    "It shows the folder and files it wants to create.": "Kuracağı klasörü ve dosyaları gösterir.",
+    "You approve. It writes them and starts Git.": "Onaylarsın. Dosyaları yazar, Git'i başlatır.",
+    "<h3>Work</h3>": "<h3>Çalış</h3>",
+    "Open your tool in the new folder. Subagents build, the main agent checks.": "Aracını yeni klasörde aç. Alt ajanlar yapar, ana ajan kontrol eder.",
+    "You judge look and feel. Decisions go into files.": "Görünüşe sen karar verirsin. Kararlar yazılır.",
+    "<h3>Fresh session</h3>": "<h3>Yeni oturum</h3>",
+    "After two or three jobs the agent saves, commits and suggests a new session.": "İki üç işten sonra ajan kaydeder ve yeni oturum önerir.",
+    "You paste the first line it hands you.": "Verdiği ilk cümleyi yapıştırırsın.",
+    "repeats for the whole project": "proje boyunca tekrar eder",
+    "Update planfold once. Old projects change only if you say so.": "planfold'u bir kez güncelle. Eski projeler sen istersen değişir.",
+    "on your computer": "bilgisayarında",
+    "New projects": "Yeni projeler",
+    "Start with the new rules.<br>You don't have to do anything.": "Yeni kurallarla başlar.<br>Bir şey yapman gerekmez.",
+    "Projects you already made": "Eski projelerin",
+    "Keep their own rules and keep working.<br>Want the new ones? Open the project, run<br>": "Kendi kurallarıyla çalışmaya devam eder.<br>Yenilerini istersen projeyi aç,<br>",
+    "</span> and pick the changes.": "</span> yaz ve istediklerini seç."
+  }
+};

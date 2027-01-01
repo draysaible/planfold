@@ -1,3 +1,5 @@
+**English** · [Türkçe](README.tr.md)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.png">
   <img alt="planfold: three sentences from a planning chat, each connected to the project file it ends up in. Decisions go to story.md and look.md, a rejected idea goes under Avoid in gameplay.md." src="images/hero-light.png">

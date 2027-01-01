@@ -91,4 +91,7 @@ td:first-child,th:first-child{text-align:left;width:auto;font-size:21px}.dot{dis
 <div class="row"><div class="l">Three messages<small>door, window, skirting</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:100px">5</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">36</span></div></div>
 <div class="row"><div class="l">One message<small>all three together</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s2" style="width:100px">5</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">20</span></div></div>
 </section>
-<script>const q=new URLSearchParams(location.search);document.documentElement.dataset.t=q.get('t');document.getElementById(q.get('f')).style.display='block'</script></body></html>
+<script src="lang.js"></script>
+<script>const q=new URLSearchParams(location.search);document.documentElement.dataset.t=q.get('t');const f=document.getElementById(q.get('f')),L=(window.LANG||{})[q.get('l')];
+if(L){document.documentElement.lang=q.get('l');let h=f.innerHTML;for(const k in L)h=h.split(k).join(L[k]);f.innerHTML=h}
+f.style.display='block'</script></body></html>
