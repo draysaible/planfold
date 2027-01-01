@@ -2,7 +2,7 @@
 
 **planfold**, yapay zekayla yaptığın plan sohbetini, sonraki bütün oturumların kullanabileceği proje dosyalarına çevirir.
 
-**Claude Code** ve **Codex**'te denendi. [Beş araçta daha](#hangi-araçlarda-çalışıyor) çalışması gerekiyor.
+**Claude Code** ve **Codex**'te denendi. [Beş araç daha](#hangi-araçlarda-çalışıyor) belgelerine göre destekliyor ama henüz denenmedi.
 
 [Kurulum](#kurulum) · [Nasıl kullanılır](#nasıl-kullanılır) · [Güncelleme](#güncelleme) · [Bilmende fayda var](#bilmende-fayda-var)
 
