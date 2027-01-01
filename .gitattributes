@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.png binary
+
+# Count the skill files, not the script that draws the figures
+skills/**/*.md linguist-detectable
+images/source/** linguist-documentation

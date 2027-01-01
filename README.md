@@ -1,19 +1,35 @@
 **English** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md)
 
+**planfold** turns a planning conversation into project files your AI can work from in every later session.
+
+Tested with **Claude Code** and **Codex**. [Five other tools](#what-you-need) should work too.
+
+[Install](#install) · [How it works](#how-it-works) · [Updating](#updating) · [Learn more](#learn-more)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.png">
   <img alt="planfold: three sentences from a planning chat, each connected to the project file it ends up in. Decisions go to story.md and look.md, a rejected idea goes under Avoid in gameplay.md." src="images/hero-light.png">
 </picture>
 
-**planfold** is a skill for AI coding tools such as Claude Code, Codex and Cursor. You talk a big project through with your AI, then type `/planfold`. It turns that conversation into a project folder: what you decided, what you rejected and why, what is still open, and how the AI should work there.
-
-Every later session starts from those files instead of a long chat. Each subagent reads only the one or two files its job needs.
+You talk a big project through with your AI. When the plan is ready, you run planfold in the same chat. It creates a project folder that holds what you decided, what you rejected and why, what is still open, and how the AI should work there.
 
 It is made for projects that take many sessions, such as a game or an app. For a small job, just ask for it directly.
 
 ## Install
 
-Paste this into your AI coding tool:
+### What you need
+
+| Tool | Status |
+| --- | --- |
+| Claude Code 2.1.292 or later | Tested |
+| Codex | Tested. Trust the project folder, or Codex ignores its agent files |
+| Cursor, GitHub Copilot, OpenCode, Antigravity, Kiro | Prepared from their documentation, not tested yet |
+
+You also need [Git](https://git-scm.com). A normal ChatGPT or Claude chat in the browser isn't enough, because planfold creates files on your computer.
+
+### Let your AI install it
+
+Paste this into your tool:
 
 ```text
 Install the planfold skill for me from https://github.com/draysaible/planfold
@@ -31,7 +47,11 @@ Install the planfold skill for me from https://github.com/draysaible/planfold
 Don't change any other file or setting.
 ```
 
-**Prefer the terminal?** With [Node.js](https://nodejs.org) installed, run this. It lets you pick `planfold`, the optional `planfold-update`, and your tools:
+Your tool may ask for permission along the way. Installing only downloads this repository, copies the skills into your skills folder and deletes the temporary download. If a request is for anything else, ask why before you allow it.
+
+### Or use the terminal
+
+With [Node.js](https://nodejs.org) installed, run this and pick what to install, and for which tools:
 
 ```sh
 npx skills add draysaible/planfold -g
@@ -39,29 +59,17 @@ npx skills add draysaible/planfold -g
 
 This uses the open source [skills](https://github.com/vercel-labs/skills) installer, which sends anonymous usage data. Set `DISABLE_TELEMETRY=1` to turn that off.
 
-Your tool may ask for permission before it writes to the skills folder. Allow it.
+### Commands
 
-Then start a new session and type `/planfold`, or `$planfold` in Codex. If it shows up in the list, you're ready.
+Start a new session and type the first command. If it shows up in the list, you're ready.
 
-### The add-on: planfold-update
-
-Optional, but recommended. planfold works fully without it. It adds one command, `/planfold-update`, for when a new version comes out. [See how updating works](#when-a-new-version-comes-out). You can add it later too: run the same install again.
-
-### Where it works
-
-| Tool | Status | Good to know |
+| | Start a project | Update (optional add-on) |
 | --- | --- | --- |
-| Claude Code | Tested | Needs 2.1.292 or later |
-| Codex | Tested | Trust the project folder, or Codex ignores its agent files |
-| Cursor (Grok Build) | Should work, not tested | Subagents get every tool |
-| GitHub Copilot | Should work, not tested | |
-| OpenCode | Should work, not tested | |
-| Antigravity | Should work, not tested | No effort setting for subagents |
-| Kiro | Should work, not tested | No effort setting for subagents |
+| Claude Code | `/planfold` | `/planfold-update` |
+| Codex | `$planfold` | `$planfold-update` |
+| Claude Code, installed as a plugin | `/planfold:planfold` | `/planfold-update:planfold-update` |
 
-"Should work" means the tool's own documentation says it reads this skill format. If you try one, [tell me how it went](https://github.com/draysaible/planfold/issues).
-
-It needs a tool that can create files on your computer, so a normal ChatGPT or Claude chat in the browser isn't enough. You also need Git with your name and email set.
+In other tools, pick planfold from the list of skills.
 
 <details>
 <summary>Other ways to install, update and remove</summary>
@@ -72,7 +80,12 @@ It needs a tool that can create files on your computer, so a normal ChatGPT or C
 git clone https://github.com/draysaible/planfold.git
 mkdir -p ~/.agents/skills
 cp -r planfold/skills/planfold ~/.agents/skills/
-cp -r planfold/skills/planfold-update ~/.agents/skills/   # optional add-on
+```
+
+For the optional add-on, also run:
+
+```sh
+cp -r planfold/skills/planfold-update ~/.agents/skills/
 ```
 
 **By hand, in Windows PowerShell**
@@ -81,11 +94,15 @@ cp -r planfold/skills/planfold-update ~/.agents/skills/   # optional add-on
 git clone https://github.com/draysaible/planfold.git
 New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
 Copy-Item -Recurse planfold\skills\planfold "$HOME\.agents\skills\"
-# optional add-on:
+```
+
+For the optional add-on, also run:
+
+```powershell
 Copy-Item -Recurse planfold\skills\planfold-update "$HOME\.agents\skills\"
 ```
 
-For Claude Code, use `.claude` instead of `.agents` in both.
+For Claude Code, use `.claude` instead of `.agents` in all of them.
 
 **As a Claude Code plugin**
 
@@ -100,8 +117,6 @@ For the optional add-on, also run:
 /plugin install planfold-update@planfold
 ```
 
-Installed as plugins, the commands are `/planfold:planfold` and `/planfold-update:planfold-update`.
-
 **Update without the add-on:** install it again. This updates planfold for new projects only. **Remove:** delete the `planfold` and `planfold-update` folders from your skills folder. Projects you already made keep working, because their rules live in their own folder.
 
 </details>
@@ -113,9 +128,11 @@ Installed as plugins, the commands are `/planfold:planfold` and `/planfold-updat
   <img alt="Four steps. 1 Talk: plan in a normal chat. 2 /planfold: it shows the files and you approve. 3 Work: subagents build and the main agent checks. 4 Fresh session: the agent saves, commits and suggests a new session. Steps 3 and 4 repeat for the whole project." src="images/flow-light.png">
 </picture>
 
+<sub>In Codex, type `$planfold` instead of `/planfold`.</sub>
+
 ### 1. Talk
 
-Open your tool anywhere and plan the project. Nothing special is running yet. To get started:
+Open your tool anywhere and plan the project. The skill isn't running yet. To get started:
 
 ```text
 I want to make <your project>. Let's only plan for now, don't create any files.
@@ -124,7 +141,7 @@ Ask me one question at a time. Tell me when you disagree or see a better way.
 
 ### 2. Fold
 
-When the plan feels solid, type this in the same chat (`$planfold` in Codex):
+When the plan feels solid, type this in the same chat. In Codex, type `$planfold`.
 
 ```text
 /planfold
@@ -145,6 +162,29 @@ Saltlight/
 
 There is no fixed list. A puzzle game gets `puzzles.md`, an app might get `screens.md`. When a new topic piles up decisions, the agent suggests a new file.
 
+Here is one of those files, unedited, from a test run in Claude Code:
+
+```markdown
+Gameplay: what the player does each night, how they move, and the game's length and space.
+
+## Decisions
+
+- Each night the player keeps the lamp burning and reads one letter.
+- The player walks, never runs.
+
+## Avoid
+
+- Jump scares: they would ruin the quiet.
+- A timer on screen: it makes the night feel like a task.
+
+## Open questions
+
+- Can the player leave the lighthouse?
+- How many nights does the game last?
+```
+
+planfold writes the files in the language you are speaking.
+
 ### 3. Work
 
 Open your tool **in the new folder** and type:
@@ -153,185 +193,68 @@ Open your tool **in the new folder** and type:
 Read status.md and let's start with the next job.
 ```
 
-The main agent hands production work to subagents and checks the result. You judge how it looks and feels. Approved looks are saved as screenshots in `examples/`, so later subagents can see what right looks like.
+The main agent picks the files each job needs, hands the work to a subagent and checks the result. If your tool has no subagents, it does the work itself. You judge how it looks and feels. Approved looks are saved as screenshots in `examples/`, so later jobs can see what right looks like.
 
 ### 4. Change sessions
 
-Long sessions get slow, expensive and forgetful. After two or three jobs the agent saves the decisions, commits to Git and hands you the first line for a new session. Open one and paste it.
+As a chat grows, earlier decisions get harder to keep track of. After two or three jobs the agent saves the decisions, commits to Git and hands you the first line for a new session. Open one and paste it.
 
-## When a new version comes out
+### What the project rules do
+
+- The agent can start subagents without asking you, and saves progress as Git commits on your computer. It doesn't push to GitHub.
+- Large working files go into `raw/`, outside Git. **Back that folder up yourself.**
+- You can change any rule while planning, or later in `AGENTS.md`.
+
+[Read the complete rules](skills/planfold/assets/AGENTS.md) before you install, if you like.
+
+## Updating
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/update-dark.png">
   <img alt="You update planfold on your computer once, for example from 1.3.0 to 1.4.0. New projects start with the new rules. Projects you already made keep their own rules until you open one and run /planfold-update, where you pick the changes." src="images/update-light.png">
 </picture>
 
-Each project has its own copy of the rules, so an update can't change it behind your back. With the [planfold-update add-on](#the-add-on-planfold-update), one command takes care of both.
+<sub>In Codex, type `$planfold-update` instead of `/planfold-update`.</sub>
 
-**1. Open the project you want to bring up to date** and type this (`$planfold-update` in Codex):
+New projects use the planfold version on your computer. Projects you already made keep their own rules until you approve a change.
 
-```text
-/planfold-update
-```
+The optional `planfold-update` add-on handles both. Open a project and run it. It first asks about planfold on your computer, then shows the new rules for this project, and you take all, some or none. It never touches your plan, your topic files or the work itself.
 
-**2. It asks about planfold on your computer first.** The version numbers and changes here are made up:
+If you take none, your rules stay as they are. It only notes what you skipped in the last line of `AGENTS.md`, so it doesn't ask again, and commits that.
 
-```text
-planfold on this computer: 1.3.0. New version: 1.4.0.
-This affects only the projects you make from now on. Update it?
-```
+Didn't add it when you installed? Run the same install again. [See an example and the details](docs/updating.md).
 
-**3. Then it asks about the open project.** You can take all, some or none:
+## Lighter subagents
 
-```text
-Saltlight still uses the 1.3.0 rules, and works fine with them. You could take:
-
-1. New: show a two-line plan before changing more than five files.
-2. Changed: ask before adding files over 20 MB to Git. It was 50 MB.
-3. You changed this one yourself: suggest a new session after every job.
-   planfold now says after three or four jobs. Which one do you want to keep?
-```
-
-**4. Answer in your own words,** such as `Take 1, skip 2, keep mine for 3`. Then open a new session so the new rules load.
-
-| In your project | What happens |
-| --- | --- |
-| Rules you picked | Updated in `AGENTS.md` and saved as one Git commit, so you can undo it in one step |
-| Rules you turned down | Stay as they are. You aren't asked about them again unless they change |
-| Rules you wrote or changed yourself | Stay as they are, unless you choose the new version |
-| Your plan, status, topic files, examples and the work itself | Never touched |
-| Agent files | Changed only if a rule you picked affects them, and only after asking |
-
-**Good to know**
-
-- **Several old projects?** Run it in each one you still work on. A finished project can stay as it is.
-- **Not inside a project?** It only updates planfold on your computer.
-- **Made the project before 1.3.0?** It has no version number in it, so planfold-update works out the closest version and tells you it's a guess.
-- **Installed planfold before 1.3.0?** Install it again once to get the add-on.
-- **Installed as a plugin?** Update planfold itself from `/plugin`. The command still handles your projects.
-- **Using Codex?** It may ask for permission to download the new version, write to the skills folder, save the Git commit and delete the temporary download. Read each request, then allow it.
-- It goes online only when you run it. [CHANGELOG.md](CHANGELOG.md) lists what changed in each version.
-
-## Who reads what
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/pick-dark.png">
-  <img alt="A grid of three jobs. Building the lamp room uses look.md, an example image and the builder agent. Researching foghorns uses sound.md and the researcher agent. Writing a letter uses story.md and a newly written writer agent. Effort is medium, low and high." src="images/pick-light.png">
-</picture>
-
-A subagent can't see your chat. For every job the main agent picks the files to read and an agent with the right tools. Agents are small files in your tool's own agent folder, such as `.claude/agents/` or `.codex/agents/`. There is one per *type* of job, and the main agent writes a new one only when none fits. Your tool may ask for permission before it writes there.
-
-It also decides how hard each subagent works. It looks at the job and picks an effort level for it, if your tool has that setting. There is no fixed table: two jobs of the same type can get different levels. It keeps your model and changes only the effort.
-
-## OpenAI and Anthropic describe the same ideas
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/sources-dark.png">
-  <img alt="Three planfold habits, each connected to a published source. Short rules with separate topic files: OpenAI, February 2026. A fresh subagent for each job: Anthropic, September 2025. New sessions that pick up the work: Anthropic, November 2025." src="images/sources-light.png">
-</picture>
-
-Check it yourself:
-
-| In planfold | Source | Section to read |
-| --- | --- | --- |
-| A short `AGENTS.md`, details in topic files | OpenAI, [Harness engineering](https://openai.com/index/harness-engineering) | We made repository knowledge the system of record |
-| A fresh subagent that reports back briefly | Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Sub-agent architectures |
-| `status.md`, Git and a new session | Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | Getting up to speed |
-
-These posts support the separate ideas. Neither company made, tested or endorsed planfold, and the way it combines them is its own.
-
-## Keep subagents cheap to start
+A normal subagent loads every tool, skill and server you have connected before it starts. planfold has the main agent write small agents that carry only what the job needs.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/cost-dark.png">
   <img alt="Tokens loaded before work starts. general-purpose: 67,568. With its own tool list: 12,167. With omitClaudeMd as well: 7,989." src="images/cost-light.png">
 </picture>
 
-Measured in Claude Code, in one of my own game projects, in the desktop app with 12 MCP servers connected. Your numbers will differ. The 67,568 tokens were roughly:
+This is one of my own game projects in Claude Code, with 12 MCP servers connected. In a small, separate test in Codex, startup went from 24,236 to 18,362 tokens. Your numbers will differ. [How this was measured, and how to save more](docs/token-usage.md).
 
-| What was loaded | Tokens | How to avoid it |
-| --- | ---: | --- |
-| Built-in and app tools | 34,000 | Give the agent a short `tools:` list |
-| List of installed skills | 10,000 | Same short `tools:` list |
-| The assignment and your `CLAUDE.md` rules | 9,000 | `omitClaudeMd: true`, with the rules it needs in the agent file |
-| MCP servers | 9,000 | Same short `tools:` list |
-| Everything else | 6,000 | |
+## Learn more
 
-planfold tells the main agent to write its agents this way, so there is nothing for you to set up.
+- [How the agent picks files, tools and effort for each job](docs/how-it-works.md)
+- [Updating, step by step](docs/updating.md)
+- [Token measurements, and why small jobs are cheaper together](docs/token-usage.md)
+- [Claude Code: measure your own subagents and lighten your main session](docs/claude-code.md)
+- [What changed in each version](CHANGELOG.md)
 
-### Claude Code saves the most
-
-How light an agent can get depends on your tool. planfold writes the right settings for the one you use.
-
-| | Claude Code | Codex |
-| --- | --- | --- |
-| Normal subagent | 67,568 tokens | 24,236 tokens |
-| Lean agent | 7,989 tokens | 18,362 tokens |
-| Saved | 88% | 24% |
-| Choose its tools one by one | Yes | No, only turn off apps and plugins |
-| Leave out the list of skills | Yes | Yes |
-| Leave out the project rules file | Yes | No setting found |
-
-These are two different projects, so compare the savings inside each column, not the columns with each other. The Codex numbers come from one small test. The other tools weren't measured.
-
-## See the difference yourself
-
-Optional, for Claude Code. Once subagents have done a job or two in your planfold project, paste this there to see how many tokens each one loaded before it started:
-
-```text
-Find the transcripts of this project's latest subagents, under
-~/.claude/projects/<project>/<session>/subagents/.
-For each one, take the first assistant message and add input_tokens, cache_read_input_tokens
-and cache_creation_input_tokens.
-Show me a table with agent type, job and startup tokens. Don't change any file.
-```
-
-Compare the result with the chart above, or run the same prompt in a project you made without planfold.
-
-## Give small jobs together
+### OpenAI and Anthropic describe the same ideas
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="images/batch-dark.png">
-  <img alt="Example: a door, a window and a skirting board asked for in three messages cost 36 thousand tokens, in one message 20 thousand, because startup is paid once." src="images/batch-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="images/sources-dark.png">
+  <img alt="Three planfold habits, each connected to a published source. Short rules with separate topic files: OpenAI, February 2026. A fresh subagent for each job: Anthropic, September 2025. New sessions that pick up the work: Anthropic, November 2025." src="images/sources-light.png">
 </picture>
 
-Every new subagent pays the startup cost again. This one is in your hands:
+Read the originals: [Harness engineering](https://openai.com/index/harness-engineering) (OpenAI), [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) and [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (Anthropic). Neither company made, tested or endorsed planfold, and the way it combines these ideas is its own.
 
-| You have | Do this |
-| --- | --- |
-| A few small, similar jobs | Ask for them in one message: "Model the door, the window and the skirting board." |
-| A small fix right after a job | Say so straight away and ask for the same subagent: "Have the same subagent lower the door handle." |
-| A big or different job | Let a new subagent start. A long-running one rereads its whole history at every step, which soon costs more than a fresh start. |
+## Feedback
 
-## Optional: make your main session lighter too
-
-This one is for Claude Code. Your subagents are already lean. Your main session still loads every skill and MCP server you have installed, including ones this project never uses. To clean that up, paste this in your project folder:
-
-```text
-Help me cut down what Claude Code loads in this project. Change nothing until I approve.
-
-1. List the MCP servers and skills available in this session, and where each one comes from.
-2. Read AGENTS.md, plan.md and the topic files. Mark each server and skill as needed,
-   sometimes or not needed here, with a short reason.
-3. Show me the list and wait for my answer.
-
-After I approve:
-- Skills: add them to "skillOverrides" in this project's .claude/settings.local.json. Use
-  "user-invocable-only" for sometimes and "off" for not needed. Keep every setting that is
-  already there.
-- Plugin skills ignore that setting. Tell me which plugins to turn off in /plugin.
-- MCP servers: don't edit or remove my configuration. Give me the names to switch off in
-  /mcp, which only affects this project.
-- Make sure .claude/settings.local.json is in .gitignore.
-```
-
-## Good to know
-
-- planfold is made to run only when you call it. Claude Code, Codex, Cursor, Copilot and OpenCode have a setting for this. Elsewhere the skill itself tells the AI to stop if you didn't ask for it.
-- It never overwrites an existing file and never pushes to GitHub.
-- It writes the files in the language you are speaking.
-- Large working files go into `raw/`, which stays out of Git. Back that folder up yourself.
-- Everything it sets up is plain text. To change how a project works, edit its `AGENTS.md`.
+Tried it in a tool that isn't tested yet? [Tell me how it went](https://github.com/draysaible/planfold/issues/new?template=tool-report.yml). Found a problem or a mistake in a translation? [Open an issue](https://github.com/draysaible/planfold/issues).
 
 ## License
 

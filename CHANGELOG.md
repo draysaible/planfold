@@ -1,6 +1,6 @@
 # Changelog
 
-What changed in each version. "Project rules" are the ones copied into your project's `AGENTS.md`; projects you already made keep their old ones until you run `/planfold-update` in them.
+What changed in each version. "Project rules" are the ones copied into your project's `AGENTS.md`; projects you already made keep their old ones until you run `/planfold-update` (`$planfold-update` in Codex) in them.
 
 ## 1.3.2
 

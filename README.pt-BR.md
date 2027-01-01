@@ -1,19 +1,35 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · **Português (Brasil)** · [日本語](README.ja.md) · [Türkçe](README.tr.md)
 
+**planfold** transforma uma conversa de planejamento em arquivos de projeto que sua IA pode usar em todas as sessões seguintes.
+
+Testada no **Claude Code** e no **Codex**. Também deve funcionar em [outras cinco ferramentas](#onde-funciona).
+
+[Instalação](#instalação) · [Como usar](#como-usar) · [Atualização](#atualização) · [Bom saber](#bom-saber)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/pt-BR/hero-dark.png">
   <img alt="planfold: três frases de uma conversa de planejamento, cada uma ligada ao arquivo do projeto onde é guardada. As decisões vão para historia.md e visual.md; a ideia descartada vai para a seção Evitar de jogabilidade.md." src="images/pt-BR/hero-light.png">
 </picture>
 
-**planfold** é uma skill para ferramentas de programação com IA, como Claude Code, Codex e Cursor. Primeiro você conversa com a IA sobre um projeto grande e depois digita `/planfold`. A skill transforma essa conversa em uma pasta de projeto: o que você decidiu, o que descartou e por quê, o que ainda está em aberto e como a IA deve trabalhar nesse projeto.
-
-As próximas sessões partem desses arquivos, e não de um chat enorme. E cada subagente lê só um ou dois arquivos, os que a tarefa dele exige.
+Primeiro você conversa com a IA sobre um projeto grande. Quando o plano está firme, roda o planfold no mesmo chat. A skill cria uma pasta de projeto com o que você decidiu, o que descartou e por quê, o que ainda está em aberto e como a IA deve trabalhar nesse projeto.
 
 Ela foi feita para projetos que levam muitas sessões, como um jogo ou um aplicativo. Para algo pequeno não precisa: é só pedir direto.
 
 > Esta página foi traduzida com IA. Se encontrar um erro ou algo que soe estranho, [abra uma issue](https://github.com/draysaible/planfold/issues) ou envie um pull request.
 
 ## Instalação
+
+### Onde funciona
+
+| Ferramenta | Situação |
+| --- | --- |
+| Claude Code (2.1.292 ou mais recente) | Testado |
+| Codex | Testado. É preciso marcar a pasta do projeto como confiável |
+| Cursor (Grok Build), GitHub Copilot, OpenCode, Antigravity, Kiro | Deve funcionar segundo a documentação, ainda não testado |
+
+Você também precisa do [Git](https://git-scm.com). Um chat comum do ChatGPT ou do Claude no navegador não basta, porque o planfold cria arquivos no seu computador. Se usar em uma ferramenta ainda não testada, [conte como foi](https://github.com/draysaible/planfold/issues/new?template=tool-report.yml). Pode escrever em português.
+
+### Peça para sua IA instalar
 
 Cole isto na sua ferramenta de IA:
 
@@ -33,7 +49,7 @@ Instale para mim a skill planfold de https://github.com/draysaible/planfold
 Não mude nenhum outro arquivo ou configuração.
 ```
 
-A ferramenta pode pedir permissão antes de gravar na pasta de skills. Pode permitir.
+A ferramenta pode pedir permissões durante a instalação. Instalar só baixa este repositório, copia as skills para a sua pasta de skills e apaga o download temporário. Se o pedido for para outra coisa, pergunte o motivo antes de permitir.
 
 Depois abra uma sessão nova e digite `/planfold` (no Codex, `$planfold`). Se aparecer na lista, está pronto.
 
@@ -47,24 +63,14 @@ Esse comando usa o instalador de código aberto [skills](https://github.com/verc
 
 Para instalar como plugin ou manualmente, veja a [página em inglês](README.md#install).
 
-### Onde funciona
-
-| Ferramenta | Situação |
-| --- | --- |
-| Claude Code (2.1.292 ou mais recente) | Testado |
-| Codex | Testado. É preciso marcar a pasta do projeto como confiável |
-| Cursor (Grok Build), GitHub Copilot, OpenCode, Antigravity, Kiro | Deve funcionar segundo a documentação, ainda não testado |
-
-Se usar em uma ferramenta ainda não testada, [conte como foi](https://github.com/draysaible/planfold/issues). Pode escrever em português.
-
-Você precisa de uma ferramenta que consiga criar arquivos no seu computador; um chat comum do ChatGPT ou do Claude no navegador não basta. Também precisa do Git, com seu nome e e-mail configurados.
-
 ## Como usar
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/pt-BR/flow-dark.png">
   <img alt="Quatro passos: converse, digite /planfold, trabalhe e abra uma sessão nova. Os dois últimos se repetem durante todo o projeto." src="images/pt-BR/flow-light.png">
 </picture>
+
+<sub>No Codex, digite `$planfold` em vez de `/planfold`.</sub>
 
 ### 1. Converse
 
@@ -77,7 +83,7 @@ Faça uma pergunta de cada vez. Avise se discordar ou se vir um jeito melhor.
 
 ### 2. Transforme em pasta
 
-Quando o plano estiver firme, digite no mesmo chat:
+Quando o plano estiver firme, digite isto no mesmo chat. No Codex, digite `$planfold`.
 
 ```text
 /planfold
@@ -94,6 +100,27 @@ Luz de Sal/
 ├── historia.md     ┐
 ├── jogabilidade.md ├ arquivos por assunto, saem do seu plano
 └── visual.md       ┘
+```
+
+Este é um desses arquivos, sem retoques, de um teste no Claude Code:
+
+```markdown
+O que o jogador faz a cada noite, como se move e o que fica de fora para manter a calma.
+
+## Decisões
+
+- Toda noite o jogador mantém a lâmpada acesa e lê uma carta.
+- O faroleiro anda, nunca corre.
+
+## Evitar
+
+- Sustos repentinos: quebrariam a calma.
+- Cronômetro na tela: faz a noite parecer uma tarefa.
+
+## Perguntas em aberto
+
+- O jogador pode sair do farol?
+- Quantas noites o jogo dura?
 ```
 
 Não existe uma lista fixa. Um jogo de quebra-cabeça terá `quebra-cabecas.md`; um aplicativo, talvez `telas.md`. Quando as decisões sobre um assunto novo se acumulam, o agente sugere um arquivo novo.
@@ -114,12 +141,22 @@ O agente principal, que conversa com você, distribui o trabalho entre subagente
 
 Depois de duas ou três tarefas, o agente anota as decisões nos arquivos, faz um commit no Git e sugere abrir uma sessão nova. Ele também entrega a primeira frase para você digitar nela. Assim o chat não cresce sem parar.
 
-## Quando sair uma versão nova
+### O que as regras do projeto fazem
+
+- O agente pode iniciar subagentes sem perguntar e salva o progresso em commits do Git no seu computador. Ele não envia nada para o GitHub.
+- Arquivos de trabalho grandes vão para `raw/`, fora do Git. **Faça você mesmo o backup dessa pasta.**
+- Você pode mudar qualquer regra durante o planejamento ou depois, no `AGENTS.md`.
+
+As regras completas estão [aqui](skills/planfold/assets/AGENTS.md) (em inglês).
+
+## Atualização
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/pt-BR/update-dark.png">
   <img alt="O planfold é atualizado uma vez. Projetos novos usam as regras novas, e os que você já tem não mudam até você querer." src="images/pt-BR/update-light.png">
 </picture>
+
+<sub>No Codex, digite `$planfold-update` em vez de `/planfold-update`.</sub>
 
 Para isso existe um complemento opcional: `planfold-update`. Se não o escolheu na instalação, repita a instalação para adicioná-lo.
 
@@ -130,9 +167,11 @@ Abra o projeto que quer atualizar e digite `/planfold-update` (no Codex, `$planf
 
 Ele não muda sem perguntar as regras que você escreveu. Nunca mexe no seu plano, nos arquivos por assunto nem no projeto em si. As mudanças entram em um único commit no Git, então dá para desfazer em um passo.
 
+Se você não aceitar nenhuma, suas regras continuam iguais. Ele só anota na última linha do `AGENTS.md` o que você pulou e faz um commit disso, para não perguntar de novo.
+
 O que mudou em cada versão está no [CHANGELOG.md](CHANGELOG.md) (em inglês).
 
-## Por que gasta menos tokens
+## Subagentes mais leves
 
 Um subagente comum carrega tudo o que está conectado antes de começar a trabalhar. O planfold faz o agente principal escrever agentes leves, só com as ferramentas necessárias. Esta é a diferença que medi com o Claude Code em um dos meus jogos:
 
@@ -143,12 +182,11 @@ Um subagente comum carrega tudo o que está conectado antes de começar a trabal
 
 Esse projeto tinha 12 servidores MCP conectados; seus números serão diferentes. No Codex a economia é menor: em um teste pequeno, caiu de 24.236 para 18.362.
 
-Os detalhes da medição, como medir no seu projeto e como deixar a sessão principal mais leve estão na [página em inglês](README.md#keep-subagents-cheap-to-start).
+Os detalhes da medição estão [aqui](docs/token-usage.md); como medir no seu projeto e deixar a sessão principal mais leve, [aqui](docs/claude-code.md) (em inglês).
 
 ## Bom saber
 
 - O planfold foi feito para rodar só quando você o chama.
-- Ele não envia o projeto para o GitHub; o histórico do Git fica no seu computador.
 - Mesmo que você apague o planfold, os projetos criados continuam funcionando, porque as regras estão na pasta de cada um.
 - Esta página é um resumo. A versão mais completa e atual é a [página em inglês](README.md).
 

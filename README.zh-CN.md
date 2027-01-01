@@ -1,19 +1,35 @@
 [English](README.md) · **简体中文** · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md)
 
+**planfold** 把你和 AI 的规划对话变成项目文件，之后的每个会话都能直接接着用。
+
+已在 **Claude Code** 和 **Codex** 中测试。[另外五个工具](#支持哪些工具)按文档也应该可用。
+
+[安装](#安装) · [怎么用](#怎么用) · [更新](#更新) · [值得知道](#值得知道)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/zh-CN/hero-dark.png">
   <img alt="planfold：规划对话中的三句话，各自连到它写入的项目文件。决定写进 story.md 和 look.md，被否决的想法写进 gameplay.md 的“避免”部分。" src="images/zh-CN/hero-light.png">
 </picture>
 
-**planfold** 是一个 skill，适用于 Claude Code、Codex、Cursor 等 AI 编程工具。你先和 AI 把一个大项目聊清楚，然后输入 `/planfold`。它会把这段对话变成一个项目文件夹：你决定了什么、否决了什么以及原因、还有哪些问题没定，以及 AI 在这个项目里该怎么工作。
-
-之后的每个会话都从这些文件开始，而不是从一段很长的聊天记录开始。每个子代理（subagent）也只读自己任务需要的一两个文件。
+你先和 AI 把一个大项目聊清楚。计划成形后，在同一个对话里运行 planfold。它会创建一个项目文件夹，里面写着：你决定了什么、否决了什么以及原因、还有哪些问题没定，以及 AI 在这个项目里该怎么工作。
 
 它适合需要很多个会话才能完成的项目，比如游戏或应用。小任务不需要它，直接提要求就行。
 
 > 本页由 AI 翻译。如果发现错误或不自然的地方，欢迎[提交 issue](https://github.com/draysaible/planfold/issues) 或 pull request。
 
 ## 安装
+
+### 支持哪些工具
+
+| 工具 | 状态 |
+| --- | --- |
+| Claude Code（2.1.292 及以上） | 已测试 |
+| Codex | 已测试。需要把项目文件夹设为受信任 |
+| Cursor（Grok Build）、GitHub Copilot、OpenCode、Antigravity、Kiro | 按官方文档应该可用，尚未测试 |
+
+你还需要安装 [Git](https://git-scm.com)。浏览器里的普通 ChatGPT 或 Claude 聊天不行，因为 planfold 要在你的电脑上创建文件。 如果你在未测试的工具上用过，[欢迎告诉我结果](https://github.com/draysaible/planfold/issues/new?template=tool-report.yml)，用中文写也可以。
+
+### 让 AI 帮你安装
 
 把下面这段话粘贴到你的 AI 编程工具里：
 
@@ -33,7 +49,7 @@
 不要改动任何其他文件或设置。
 ```
 
-工具在写入 skills 文件夹之前可能会请求权限，请允许。
+安装过程中，工具可能会请求权限。安装只会下载这个仓库、把 skill 复制到 skills 文件夹，并删除临时下载的文件。如果它请求的是别的权限，请先问清原因再允许。
 
 然后打开一个新会话，输入 `/planfold`（在 Codex 中是 `$planfold`）。如果它出现在列表里，就可以用了。
 
@@ -47,24 +63,14 @@ npx skills add draysaible/planfold -g
 
 以插件方式安装和手动安装的方法见[英文页面](README.md#install)。
 
-### 支持哪些工具
-
-| 工具 | 状态 |
-| --- | --- |
-| Claude Code（2.1.292 及以上） | 已测试 |
-| Codex | 已测试。需要把项目文件夹设为受信任 |
-| Cursor（Grok Build）、GitHub Copilot、OpenCode、Antigravity、Kiro | 按官方文档应该可用，尚未测试 |
-
-如果你在未测试的工具上用过，[欢迎告诉我结果](https://github.com/draysaible/planfold/issues)，用中文写也可以。
-
-你需要一个能在电脑上创建文件的工具，浏览器里的普通 ChatGPT 或 Claude 聊天不行。还需要安装 Git，并设置好姓名和邮箱。
-
 ## 怎么用
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/zh-CN/flow-dark.png">
   <img alt="四个步骤：讨论、输入 /planfold、开始工作、打开新会话。后两步在整个项目中不断重复。" src="images/zh-CN/flow-light.png">
 </picture>
+
+<sub>在 Codex 中输入 `$planfold`，而不是 `/planfold`。</sub>
 
 ### 1. 讨论
 
@@ -77,7 +83,7 @@ npx skills add draysaible/planfold -g
 
 ### 2. 变成文件夹
 
-计划成形后，在同一个对话里输入：
+计划成形后，在同一个对话里输入下面的命令。在 Codex 中输入 `$planfold`。
 
 ```text
 /planfold
@@ -94,6 +100,29 @@ Saltlight/
 ├── story.md       ┐
 ├── gameplay.md    ├ 主题文件，根据你的计划决定
 └── look.md        ┘
+```
+
+下面是其中一个文件，来自在 Claude Code 中的一次试运行，未经修改：
+
+```markdown
+玩法：每晚要做的事、移动方式、节奏上的禁忌，以及玩法结构的未定问题。
+
+# 玩法
+
+## 决定
+
+- 每晚玩家要让灯一直亮着，并读一封信。
+- 玩家只能走，不能跑。
+
+## 避免
+
+- 突然惊吓：会破坏那份安静。
+- 屏幕上的倒计时：会让夜晚像在完成任务。
+
+## 未定问题
+
+- 玩家能不能离开灯塔？
+- 游戏一共有几个夜晚？
 ```
 
 文件列表不是固定的。解谜游戏会有 `puzzles.md`，应用可能会有 `screens.md`。当某个新主题积累了不少决定时，代理会建议新建一个文件。
@@ -114,12 +143,22 @@ Saltlight/
 
 做完两三个任务后，代理会把决定写进文件、提交到 Git，并建议你打开新会话，同时给你新会话里要输入的第一句话。这样对话就不会越来越长、越来越重。
 
-## 有新版本时
+### 项目规则会做什么
+
+- 代理可以不经询问就启动子代理，并把进度提交到你电脑上的 Git。它不会推送到 GitHub。
+- 大型工作文件放在 `raw/` 里，不进入 Git。**请自行备份这个文件夹。**
+- 任何规则都可以在规划时修改，也可以之后在 `AGENTS.md` 里修改。
+
+完整规则见[这里](skills/planfold/assets/AGENTS.md)（英文）。
+
+## 更新
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/zh-CN/update-dark.png">
   <img alt="planfold 只需更新一次。新项目使用新规则，已有项目保持不变，直到你决定更新。" src="images/zh-CN/update-light.png">
 </picture>
+
+<sub>在 Codex 中输入 `$planfold-update`，而不是 `/planfold-update`。</sub>
 
 为此有一个可选插件：`planfold-update`。如果安装时没有选，重新运行一次安装就能加上。
 
@@ -130,9 +169,11 @@ Saltlight/
 
 你自己写的规则，它不会不问就改。你的计划、主题文件和项目本身，它完全不碰。所有改动在 Git 中是一次提交，不满意可以一步撤销。
 
+如果一条都不要，你的规则保持不变。它只会在 `AGENTS.md` 的最后一行记下你跳过了什么，并提交到 Git，这样就不会再问同样的问题。
+
 每个版本的变化见 [CHANGELOG.md](CHANGELOG.md)（英文）。
 
-## 为什么更省 token
+## 更轻的子代理
 
 普通子代理在开始工作之前，会加载所有已连接的东西。planfold 让主代理编写只带必要工具的轻量代理。这是我在自己的一个游戏项目里用 Claude Code 测到的差别：
 
@@ -143,12 +184,11 @@ Saltlight/
 
 那个项目连接了 12 个 MCP 服务器，你的数字会不一样。在 Codex 中节省得少一些：一次小测试里从 24,236 降到 18,362。
 
-测量细节、如何在自己的项目里测量，以及怎样让主会话更轻，见[英文页面](README.md#keep-subagents-cheap-to-start)。
+测量细节见[这里](docs/token-usage.md)，如何在自己的项目里测量、怎样让主会话更轻见[这里](docs/claude-code.md)（英文）。
 
 ## 值得知道
 
 - planfold 的设计是只在你调用时运行。
-- 它不会把项目推送到 GitHub，Git 记录只留在你的电脑上。
 - 即使删除 planfold，已经创建的项目也能继续工作，因为规则就在它们自己的文件夹里。
 - 本页是简要说明。最新、最详细的内容见[英文页面](README.md)。
 

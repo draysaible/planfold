@@ -1,0 +1,35 @@
+name: I tried planfold in my tool
+description: Tell others whether planfold works in your AI coding tool. Any language is fine.
+title: "[Tool report] "
+body:
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Tool
+      options: [Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Antigravity, Kiro, Another tool]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tool version and operating system
+      placeholder: Cursor 3.2, Windows 11
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options: [My AI installed it, npx skills add, By hand, As a plugin]
+  - type: dropdown
+    id: result
+    attributes:
+      label: Did it create the project folder?
+      options: ["Yes", Partly, "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What worked, what didn't, and any error message. Leave out private project details.
+    validations:
+      required: true

@@ -1,17 +1,33 @@
 [English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · **Türkçe**
 
+**planfold**, yapay zekayla yaptığın plan sohbetini, sonraki bütün oturumların kullanabileceği proje dosyalarına çevirir.
+
+**Claude Code** ve **Codex**'te denendi. [Beş araçta daha](#hangi-araçlarda-çalışıyor) çalışması gerekiyor.
+
+[Kurulum](#kurulum) · [Nasıl kullanılır](#nasıl-kullanılır) · [Güncelleme](#güncelleme) · [Bilmende fayda var](#bilmende-fayda-var)
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tr/hero-dark.png">
   <img alt="planfold: planlama sohbetinden üç cümle, her biri yazıldığı proje dosyasına bağlı. Kararlar hikaye.md ve gorunum.md dosyasına, istenmeyen fikir oynanis.md içindeki Kaçın bölümüne gider." src="images/tr/hero-light.png">
 </picture>
 
-**planfold**, Claude Code, Codex ve Cursor gibi yapay zeka kodlama araçları için bir skill. Büyük bir projeyi önce yapay zekayla konuşup planlıyorsun, sonra `/planfold` yazıyorsun. O da bu sohbeti bir proje klasörüne çeviriyor: neye karar verdin, neyi neden istemedin, neler hâlâ belirsiz ve yapay zeka bu projede nasıl çalışacak.
-
-Sonraki oturumlar uzun bir sohbetten değil, bu dosyalardan başlıyor. İşi yapan her alt ajan (subagent) da yalnız kendi işine gereken bir iki dosyayı okuyor.
+Büyük bir projeyi önce yapay zekayla konuşup planlıyorsun. Plan oturunca aynı sohbette planfold'u çalıştırıyorsun. Sana bir proje klasörü kuruyor: neye karar verdin, neyi neden istemedin, neler hâlâ belirsiz ve yapay zeka bu projede nasıl çalışacak.
 
 Oyun ya da uygulama gibi çok oturum süren projeler için yapıldı. Küçük bir iş için buna gerek yok, doğrudan iste.
 
 ## Kurulum
+
+### Hangi araçlarda çalışıyor
+
+| Araç | Durum |
+| --- | --- |
+| Claude Code (2.1.292 ve üstü) | Denendi |
+| Codex | Denendi. Proje klasörünü güvenilir olarak onaylaman gerekiyor |
+| Cursor (Grok Build), GitHub Copilot, OpenCode, Antigravity, Kiro | Belgelerine göre çalışmalı, henüz denenmedi |
+
+Bir de [Git](https://git-scm.com) gerekiyor. Tarayıcıdaki normal ChatGPT veya Claude sohbeti yetmez, çünkü planfold bilgisayarında dosya oluşturur. Denenmemiş bir araçta kullanırsan [nasıl gittiğini yaz](https://github.com/draysaible/planfold/issues/new?template=tool-report.yml). Türkçe yazabilirsin.
+
+### Yapay zekana kurdur
 
 Bunu yapay zeka aracına yapıştır:
 
@@ -31,7 +47,7 @@ https://github.com/draysaible/planfold adresindeki planfold skill'ini benim içi
 Başka hiçbir dosyayı veya ayarı değiştirme.
 ```
 
-Aracın, skill klasörüne yazmadan önce izin isteyebilir. İzin ver.
+Aracın kurulum sırasında izin isteyebilir. Kurulum yalnız bu depoyu indirir, skill'leri skill klasörüne kopyalar ve geçici indirmeyi siler. Başka bir şey için izin isterse, onaylamadan önce nedenini sor.
 
 Sonra yeni bir oturum aç ve `/planfold` yaz (Codex'te `$planfold`). Listede çıkıyorsa hazırsın.
 
@@ -45,24 +61,14 @@ Bu komut açık kaynaklı [skills](https://github.com/vercel-labs/skills) kurucu
 
 Plugin olarak ve elle kurulum [İngilizce sayfada](README.md#install).
 
-### Hangi araçlarda çalışıyor
-
-| Araç | Durum |
-| --- | --- |
-| Claude Code (2.1.292 ve üstü) | Denendi |
-| Codex | Denendi. Proje klasörünü güvenilir olarak onaylaman gerekiyor |
-| Cursor (Grok Build), GitHub Copilot, OpenCode, Antigravity, Kiro | Belgelerine göre çalışmalı, henüz denenmedi |
-
-Denenmemiş bir araçta kullanırsan [nasıl gittiğini yaz](https://github.com/draysaible/planfold/issues). Türkçe yazabilirsin.
-
-Bilgisayarında dosya oluşturabilen bir araç gerekiyor; tarayıcıdaki normal ChatGPT veya Claude sohbeti yetmez. Git'in de kurulu, adın ve e-postanla ayarlanmış olması lazım.
-
 ## Nasıl kullanılır
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tr/flow-dark.png">
   <img alt="Dört adım: konuş, /planfold yaz, çalış, yeni oturum aç. Son ikisi proje boyunca tekrar eder." src="images/tr/flow-light.png">
 </picture>
+
+<sub>Codex'te `/planfold` yerine `$planfold` yaz.</sub>
 
 ### 1. Konuş
 
@@ -75,7 +81,7 @@ Soruları tek tek sor. Katılmadığın ya da daha iyisini gördüğün yerde s�
 
 ### 2. Klasöre çevir
 
-Plan oturunca aynı sohbette yaz:
+Plan oturunca aynı sohbette yaz. Codex'te `$planfold` yaz.
 
 ```text
 /planfold
@@ -92,6 +98,27 @@ Tuz Işığı/
 ├── hikaye.md      ┐
 ├── oynanis.md     ├ konu dosyaları, senin planından çıkar
 └── gorunum.md     ┘
+```
+
+Bu dosyalardan biri, Claude Code'daki bir denemeden, hiç değiştirilmeden:
+
+```markdown
+Oynanış: oyuncunun her gece ne yaptığı, nasıl hareket ettiği ve oyunun neyi içermediği.
+
+## Kararlar
+
+- Oyuncu her gece feneri yanık tutar ve bir mektup okur.
+- Bekçi yürür, hiç koşmaz.
+
+## Kaçın
+
+- Ani korkutma: sessizliği bozar.
+- Ekranda süre sayacı: geceyi göreve çevirir.
+
+## Açık sorular
+
+- Oyuncu fenerden çıkabilir mi?
+- Oyun kaç gece sürecek?
 ```
 
 Hazır bir dosya listesi yok. Bulmaca oyununda `bulmacalar.md`, uygulamada `ekranlar.md` olabilir. Yeni bir konuda kararlar birikince ajan yeni dosya önerir.
@@ -112,12 +139,22 @@ Seninle konuşan ana ajan işi alt ajanlara dağıtır, sonucu açıp kontrol ed
 
 İki üç iş bitince ajan kararları dosyalara yazar, Git'e kaydeder ve yeni oturum açmanı önerir. Yeni oturuma yazacağın ilk cümleyi de verir. Böylece sohbet uzayıp ağırlaşmaz.
 
-## Yeni sürüm çıkınca
+### Proje kuralları ne yapıyor
+
+- Ajan sana sormadan alt ajan başlatabilir ve ilerlemeyi bilgisayarında Git'e kaydeder. GitHub'a göndermez.
+- Büyük çalışma dosyaları `raw/` klasörüne girer, Git'e girmez. **O klasörü kendin yedekle.**
+- Her kuralı plan yaparken ya da sonra `AGENTS.md` içinde değiştirebilirsin.
+
+Kuralların tamamı [burada](skills/planfold/assets/AGENTS.md) (İngilizce).
+
+## Güncelleme
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tr/update-dark.png">
   <img alt="planfold bir kez güncellenir. Yeni projeler yeni kurallarla başlar, eski projeler sen isteyene kadar aynı kalır." src="images/tr/update-light.png">
 </picture>
+
+<sub>Codex'te `/planfold-update` yerine `$planfold-update` yaz.</sub>
 
 Bunun için isteğe bağlı bir ek var: `planfold-update`. Kurarken istemediysen kurulumu tekrar çalıştırıp ekleyebilirsin.
 
@@ -128,9 +165,11 @@ Güncellemek istediğin projeyi aç ve `/planfold-update` yaz (Codex'te `$planfo
 
 Kendi yazdığın kurallara sormadan dokunmaz. Planına, konu dosyalarına ve projenin kendisine hiç dokunmaz. Değişiklik Git'e tek kayıt olarak girer, beğenmezsen tek adımda geri alırsın.
 
+Hiçbirini seçmezsen kuralların aynı kalır. Yalnız `AGENTS.md`'nin son satırına neyi geçtiğini not eder, bunu da Git'e kaydeder. Böylece aynı şeyi tekrar sormaz.
+
 Her sürümde ne değiştiği [CHANGELOG.md](CHANGELOG.md) dosyasında (İngilizce).
 
-## Neden daha az token harcıyor
+## Daha hafif alt ajanlar
 
 Normal bir alt ajan, işe başlamadan önce bağlı olan her şeyi yükler. planfold ana ajana, yalnız gereken araçları taşıyan hafif ajanlar yazdırır. Benim bir oyun projemde, Claude Code'da ölçtüğüm fark:
 
@@ -141,12 +180,11 @@ Normal bir alt ajan, işe başlamadan önce bağlı olan her şeyi yükler. plan
 
 O projede 12 MCP sunucusu bağlıydı, sende sayılar farklı çıkar. Codex'te kazanç daha az: küçük bir denemede 24.236'dan 18.362'ye indi.
 
-Ölçümün ayrıntısı, kendi projende nasıl ölçeceğin ve ana oturumu hafifletme yolları [İngilizce sayfada](README.md#keep-subagents-cheap-to-start).
+Ölçümün ayrıntısı [burada](docs/token-usage.md), kendi projende ölçmek ve ana oturumu hafifletmek için gerekenler [burada](docs/claude-code.md) (İngilizce).
 
 ## Bilmende fayda var
 
 - planfold yalnız sen çağırınca çalışmak üzere yapıldı.
-- Projeyi GitHub'a göndermez, Git kaydı bilgisayarında kalır.
 - planfold'u silsen de kurduğun projeler çalışmaya devam eder, çünkü kuralları kendi klasörlerinde.
 - Bu sayfa kısa anlatım. En güncel ve ayrıntılı hali [İngilizce sayfa](README.md).
 
