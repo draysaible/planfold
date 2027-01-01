@@ -1,4 +1,4 @@
-[English](README.md) · **Türkçe**
+[English](README.md) · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · **Türkçe**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/tr/hero-dark.png">

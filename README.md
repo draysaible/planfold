@@ -1,4 +1,4 @@
-**English** · [Türkçe](README.tr.md)
+**English** · [简体中文](README.zh-CN.md) · [Español](README.es.md) · [Português (Brasil)](README.pt-BR.md) · [日本語](README.ja.md) · [Türkçe](README.tr.md)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.png">
@@ -221,7 +221,7 @@ Saltlight still uses the 1.3.0 rules, and works fine with them. You could take:
 
 A subagent can't see your chat. For every job the main agent picks the files to read and an agent with the right tools. Agents are small files in your tool's own agent folder, such as `.claude/agents/` or `.codex/agents/`. There is one per *type* of job, and the main agent writes a new one only when none fits. Your tool may ask for permission before it writes there.
 
-It also decides how hard each subagent works. It looks at the job and picks an effort level for it, if your tool has that setting. There is no fixed table: two jobs of the same type can get different levels. The idea of matching power to the job comes from [Superpowers](https://github.com/obra/superpowers), which does it by choosing the model. planfold keeps your model and changes the effort.
+It also decides how hard each subagent works. It looks at the job and picks an effort level for it, if your tool has that setting. There is no fixed table: two jobs of the same type can get different levels. It keeps your model and changes only the effort.
 
 ## OpenAI and Anthropic describe the same ideas
 

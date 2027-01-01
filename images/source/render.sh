@@ -10,7 +10,7 @@ draw() { # figure:height language folder
   done
 }
 for spec in hero:640 flow:530 update:470 pick:860 sources:610 cost:376 batch:340; do draw $spec en ""; done
-for l in tr; do
+for l in zh-CN es pt-BR ja tr; do
   mkdir -p "../$l"
   for spec in hero:640 flow:530 update:470; do draw $spec $l "$l/"; done
 done
