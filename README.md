@@ -125,15 +125,7 @@ Long sessions get slow, expensive and forgetful. After two or three jobs Claude 
 
 A subagent can't see your chat. For every job the main agent picks the files to read and an agent with the right tools. Agents are small files in `.claude/agents/`. There is one per *type* of job, and the main agent writes a new one only when none fits. Claude Code may ask for your permission before it writes there.
 
-It also decides how hard each subagent works, with Claude Code's `effort` setting:
-
-| Effort | Used for |
-| --- | --- |
-| `low` | Work with known steps: renaming, repeating an approved example, finding one fact |
-| `medium` | Ordinary production with clear limits |
-| `high` | Connected parts, a bug with an unknown cause, work that needs design decisions |
-
-Each agent file has a usual level, and a single job can get a different one. `xhigh` and `max` are used only if you ask. The idea of matching power to the job comes from [Superpowers](https://github.com/obra/superpowers), which does it by choosing the model. planfold keeps your model and changes the effort.
+It also decides how hard each subagent works. It looks at the job and picks Claude Code's `effort` level for it. There is no fixed table: two jobs of the same type can get different levels. The idea of matching power to the job comes from [Superpowers](https://github.com/obra/superpowers), which does it by choosing the model. planfold keeps your model and changes the effort.
 
 ## OpenAI and Anthropic describe the same ideas
 
