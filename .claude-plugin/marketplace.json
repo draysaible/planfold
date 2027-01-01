@@ -1,6 +1,6 @@
 {
   "name": "planfold",
-  "description": "planfold: turn a plan you talked through with Claude into a project folder.",
+  "description": "planfold: turn a plan you talked through with your AI into a project folder.",
   "owner": {
     "name": "draysaible"
   },
@@ -8,7 +8,7 @@
     {
       "name": "planfold",
       "source": "./",
-      "description": "Turn a plan you talked through with Claude into a project folder that later sessions can pick up."
+      "description": "Turn a plan you talked through with your AI into a project folder that later sessions can pick up."
     }
   ]
 }

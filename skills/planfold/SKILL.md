@@ -1,10 +1,12 @@
 ---
 name: planfold
-description: Turns a plan worked out in conversation into the folder for a large project - topic files chosen from the plan, decisions, working rules and Git. Runs only when the user types /planfold.
+description: Turns a plan worked out in conversation into the folder for a large project - topic files chosen from the plan, decisions, working rules and Git. Runs only when the user calls planfold by name.
 disable-model-invocation: true
 ---
 
 # Planfold
+
+If the user didn't call planfold by name, stop here and don't create anything.
 
 Turn the plan built in this conversation into a folder that later sessions can pick up from. Runs once. After that, the project's own `AGENTS.md` decides how sessions behave.
 
@@ -24,8 +26,8 @@ Briefly show the folder path and the files, with what goes into each. Create the
 
 Every project has:
 
-- `AGENTS.md` · from [the template](assets/AGENTS.md), adapted to the project
-- `CLAUDE.md` · only the line `@AGENTS.md`
+- `AGENTS.md` · copy [the template](assets/AGENTS.md) whole, then fill in the parts in `<angle brackets>`. Keep every rule as it is; don't shorten, summarize or reword them, and change one only where the plan says otherwise. Translate it if the user speaks another language. For the agent file line, copy the entry for the tool you are running in from [the tool list](references/tools.md)
+- `CLAUDE.md` · only the line `@AGENTS.md`. Claude Code needs it; other tools read `AGENTS.md` directly
 - `plan.md` · what the project is, its limits, its phases. The next phase in detail, later ones in a sentence each
 - `status.md` · where we left off, what comes next
 
@@ -45,6 +47,6 @@ Write only what was discussed; don't fill gaps with guesses. Keep each piece of 
 
 ## 4. Finish
 
-Don't overwrite an existing file. Start Git in the folder, add a `.gitignore` that suits the project type and make the first commit. If the project will produce large working files, create a `raw/` folder and list it in `.gitignore`. Don't push to GitHub.
+Don't overwrite an existing file. Start Git in the folder, add a `.gitignore` that suits the project type and make the first commit. If Git has no name and email set, ask the user which to use; don't make them up or take them from the user's account. If you can't ask, skip the commit and say so. If the project will produce large working files, create a `raw/` folder and list it in `.gitignore`. Don't push to GitHub.
 
 Tell the user the folder's path, the files that were created, and a sentence they can type in the first session. Don't start the first job.
