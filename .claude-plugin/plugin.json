@@ -1,6 +1,6 @@
 {
   "name": "planfold",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Turn a plan you talked through with Claude into a project folder that later sessions can pick up: topic files, working rules, lean subagents and Git.",
   "author": {
     "name": "draysaible"
