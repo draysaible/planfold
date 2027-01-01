@@ -189,7 +189,20 @@ Measured in Claude Code, in one of my own game projects, in the desktop app with
 
 planfold tells the main agent to write its agents this way, so there is nothing for you to set up.
 
-Other tools use other settings, and planfold writes the right ones for yours. In a small Codex test, a lean agent started with 18,362 tokens instead of 24,236. Codex can't limit the tool list, so it saves less.
+### Claude Code saves the most
+
+How light an agent can get depends on your tool. planfold writes the right settings for the one you use.
+
+| | Claude Code | Codex |
+| --- | --- | --- |
+| Normal subagent | 67,568 tokens | 24,236 tokens |
+| Lean agent | 7,989 tokens | 18,362 tokens |
+| Saved | 88% | 24% |
+| Choose its tools one by one | Yes | No, only turn off apps and plugins |
+| Leave out the list of skills | Yes | Yes |
+| Leave out the project rules file | Yes | No setting found |
+
+These are two different projects, so compare the savings inside each column, not the columns with each other. The Codex numbers come from one small test. The other tools weren't measured.
 
 ## See the difference yourself
 
