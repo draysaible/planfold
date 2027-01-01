@@ -166,25 +166,6 @@ After I approve:
 - Make sure .claude/settings.local.json is in .gitignore.
 ```
 
-### Prompt: make the agents you already have lean
-
-For projects that weren't made with planfold, or agents that grew over time:
-
-```text
-Look at the agents in .claude/agents/ and the kinds of jobs this project needs. Change
-nothing until I approve.
-
-For each kind of job, propose one agent file with:
-- name, and a description that says when to use it
-- tools: only the specific tools that job needs, never a whole MCP server
-- model: inherit
-- omitClaudeMd: true
-- short instructions, including the project rules and run commands it needs, because it
-  won't see CLAUDE.md or AGENTS.md
-
-Merge agents that do the same kind of job. Show me the list first.
-```
-
 ### Prompt: measure it
 
 ```text
