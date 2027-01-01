@@ -17,7 +17,7 @@ Ask about them one at a time: first the computer, and only after the answer, the
 
 ## 1. Look
 
-1. Clone `https://github.com/draysaible/planfold` into a temporary folder, with its tags. If that fails, say so and stop.
+1. Clone `https://github.com/draysaible/planfold` into a temporary folder, with its tags. If the tool's sandbox blocks it, ask for permission to run the clone outside the sandbox. If it still fails, say so and stop.
 2. New version: the last line of `skills/planfold/assets/AGENTS.md` in the clone, `<!-- planfold <version> -->`.
 3. Installed version: the same line in the `planfold` folder next to this skill's own folder. If the line is missing, it is older than 1.3.0.
 4. Project: is there an `AGENTS.md` made by planfold in the open folder? Look for the same line in it, or for planfold's sections if the line is missing.
@@ -51,6 +51,8 @@ If the project is behind, compare three texts: the template of the version it wa
 | Only the project changed or added something | Leave it alone. Don't list it as a problem |
 
 If the project has no version line, compare it with the template of each tag and take the closest one. Say that this is a guess, and where you can't tell whether the user changed a rule or it is just old, say that too.
+
+If no rules differ, the project is current even if its version line is older or missing. Say so, ask nothing and leave the file alone.
 
 Leave out rules listed as skipped in the version line, unless planfold has changed them again since.
 

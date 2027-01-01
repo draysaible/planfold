@@ -73,4 +73,4 @@ Only the main agent changes topic files, `plan.md` and `status.md`. Two subagent
 
 <Ways of working discussed in the plan, run and test commands>
 
-<!-- planfold 1.3.0 -->
+<!-- planfold 1.3.1 -->

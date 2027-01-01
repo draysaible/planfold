@@ -2,6 +2,11 @@
 
 What changed in each version. "Project rules" are the ones copied into your project's `AGENTS.md`; projects you already made keep their old ones until you run `/planfold-update` in them.
 
+## 1.3.1
+
+- `planfold-update` asks for permission when the tool's sandbox blocks the download, and asks nothing when a project has no rule to update.
+- **Project rules:** no change.
+
 ## 1.3.0
 
 - New optional add-on: `planfold-update`. It updates planfold and, if you want, the rules of a project you already made.

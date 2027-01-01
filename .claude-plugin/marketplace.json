@@ -8,7 +8,7 @@
     {
       "name": "planfold",
       "source": "./",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "Turn a plan you talked through with your AI into a project folder that later sessions can pick up: topic files, working rules, lean subagents and Git.",
       "author": {
         "name": "draysaible"
@@ -29,7 +29,7 @@
     {
       "name": "planfold-update",
       "source": "./",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "Optional add-on for planfold: when a new version is out, update the rules of projects you already made.",
       "author": {
         "name": "draysaible"
