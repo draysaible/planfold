@@ -1,0 +1,14 @@
+{
+  "name": "planfold",
+  "description": "planfold: turn a plan you talked through with Claude into a project folder.",
+  "owner": {
+    "name": "draysaible"
+  },
+  "plugins": [
+    {
+      "name": "planfold",
+      "source": "./",
+      "description": "Turn a plan you talked through with Claude into a project folder that later sessions can pick up."
+    }
+  ]
+}

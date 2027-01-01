@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+:root{--bg:#F7F8FB;--sheet:#fff;--ink:#141A26;--mut:#566072;--line:#CBD2DE;--soft:#E7EBF2;--a:#D9541E;--b:#2F62D9;--c:#12876A;--as:#FBE6DC;--bs:#DFE8FC;--cs:#D6EEE6}
+[data-t=dark]{--bg:#0F1420;--sheet:#1A2130;--ink:#EEF1F7;--mut:#A3AEC2;--line:#39445A;--soft:#242D3F;--a:#E8693A;--b:#5B86F0;--c:#219A7B;--as:#43261C;--bs:#1F2F57;--cs:#15392F}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:22px/1.35 Bahnschrift,sans-serif;width:1200px;overflow:hidden}
+section{display:none;position:relative;width:1200px;padding:48px 56px}
+.mono{font-family:"Cascadia Mono",Consolas,monospace}.mut{color:var(--mut)}
+h2{font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.3px}
+.sheet{position:relative;background:var(--sheet);border:2px solid var(--line);clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);padding:14px 20px}
+.sheet:after{content:"";position:absolute;right:-2px;top:-2px;width:24px;height:24px;background:linear-gradient(45deg,var(--line) 50%,transparent 50%)}
+svg.wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+mark{color:inherit;padding:2px 6px;margin:0 -2px}.ma{background:var(--as);box-shadow:inset 0 -3px var(--a)}.mb{background:var(--bs);box-shadow:inset 0 -3px var(--b)}.mc{background:var(--cs);box-shadow:inset 0 -3px var(--c)}
+/* hero */
+#hero{height:640px}#hero h1{font-size:92px;line-height:1;font-weight:700;letter-spacing:-3px}
+#hero .tag{font-size:28px;margin-top:10px;color:var(--mut)}
+.say{position:absolute;left:56px;width:520px;font-size:24px}.say b{display:block;font-size:18px;color:var(--mut);font-weight:400;margin-bottom:3px}
+.f{position:absolute;left:730px;width:414px;height:92px}.f .n{font-size:22px}.f .d{font-size:19px;color:var(--mut)}
+/* flow */
+#flow{height:530px}.st{position:absolute;top:130px;width:250px}.num{font-size:64px;font-weight:700;line-height:1;letter-spacing:-2px}
+.st h3{font-size:27px;font-weight:600;margin:10px 0 8px}.st p{font-size:20px;color:var(--mut)}.st .u{margin-top:14px;padding-top:12px;border-top:2px solid var(--line);font-size:20px;color:var(--ink)}
+/* matrix */
+#pick{height:760px}table{border-collapse:collapse;margin-top:26px;width:100%}th,td{height:50px;text-align:center;border-bottom:2px solid var(--soft);font-weight:400}th{vertical-align:bottom;padding-bottom:14px;font-size:21px;line-height:1.2;width:215px}
+td:first-child,th:first-child{text-align:left;width:auto;font-size:21px}.dot{display:inline-block;vertical-align:middle;width:26px;height:26px;background:var(--b);clip-path:polygon(0 0,70% 0,100% 30%,100% 100%,0 100%)}.dot.o{background:var(--a)}
+.no{display:inline-block;vertical-align:middle;width:8px;height:2px;background:var(--line)}.grp td{height:44px;font-size:19px;color:var(--mut);vertical-align:bottom;padding-bottom:6px;text-align:left}
+.new{font-size:18px;margin-left:8px}
+/* bars */
+#cost{height:376px}#batch{height:340px}.row{display:grid;grid-template-columns:270px 1fr;align-items:center;margin-top:30px}.row .l{font-size:22px;line-height:1.2}.row .l small{display:block;font-size:18px;color:var(--mut)}
+.bar{height:46px;border-radius:0 4px 4px 0;background:var(--b)}.bw{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:600;white-space:nowrap}
+.seg{height:52px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-right:2px}.s1{background:var(--as);box-shadow:inset 0 -4px var(--a)}.s2{background:var(--bs);box-shadow:inset 0 -4px var(--b)}
+.key{display:inline-block;width:20px;height:20px;vertical-align:-3px;margin:0 8px 0 0}
+</style></head><body>
+<section id="hero"><h1>planfold</h1><p class="tag">Talk a big project through. Fold the plan into files.</p>
+<svg class="wire" viewBox="0 0 1200 640" fill="none" stroke-width="3"><path d="M540 268C640 268 655 238 730 238" stroke="var(--a)"/><path d="M480 404C640 404 655 350 730 350" stroke="var(--b)"/><path d="M440 540C640 540 655 462 730 462" stroke="var(--c)"/></svg>
+<div class="say" style="top:222px"><b>You</b><mark class="ma">The keeper is the only person we ever see.</mark><br>The rest arrives in letters.</div>
+<div class="say" style="top:358px"><b>You</b><mark class="mb">No jump scares.</mark> They'd ruin the quiet.</div>
+<div class="say" style="top:494px"><b>You</b><mark class="mc">At night the lamp is the only light.</mark></div>
+<div class="sheet f" style="top:192px"><div class="n mono">story.md</div><div class="d">Decisions: one visible character</div></div>
+<div class="sheet f" style="top:304px"><div class="n mono">gameplay.md</div><div class="d">Avoid: jump scares, they break the quiet</div></div>
+<div class="sheet f" style="top:416px"><div class="n mono">look.md</div><div class="d">Decisions: lamp is the only night light</div></div>
+<div class="sheet f" style="top:528px;height:64px"><div class="n mono mut" style="font-size:20px">AGENTS.md  plan.md  status.md</div></div>
+</section>
+<section id="flow"><h2>You run it once. After that, the project's own files take over.</h2>
+<div class="st" style="left:56px"><div class="num">1</div><h3>Talk</h3><p>Plan in any Claude chat. The skill isn't running yet.</p><p class="u">You argue, change your mind, decide.</p></div>
+<div class="st" style="left:336px"><div class="num" style="color:var(--a)">2</div><h3 class="mono" style="font-size:25px">/planfold</h3><p>Claude shows the folder and files it wants to create.</p><p class="u">You approve. It writes them and starts Git.</p></div>
+<div class="st" style="left:616px"><div class="num">3</div><h3>Work</h3><p>Open Claude in the new folder. Subagents build, the main agent checks.</p><p class="u">You judge look and feel. Decisions go into files.</p></div>
+<div class="st" style="left:896px"><div class="num">4</div><h3>Fresh session</h3><p>After two or three jobs Claude saves, commits and suggests a new session.</p><p class="u">You paste the first line it hands you.</p></div>
+<svg class="wire" viewBox="0 0 1200 530" fill="none" stroke="var(--b)" stroke-width="3"><path d="M1010 425V465H730V433"/><path d="M720 445l10-14 10 14"/></svg>
+<div style="position:absolute;left:750px;top:474px;font-size:20px" class="mut">repeats for the whole project</div>
+</section>
+<section id="pick"><h2>Each job gets only the files and tools it needs</h2>
+<table><tr><th></th><th>Build the<br>lamp room</th><th>Research<br>real foghorns</th><th>Write<br>letter three</th></tr>
+<tr class="grp"><td colspan="4">What it reads</td></tr>
+<tr><td class="mono">story.md</td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="dot"></i></td></tr>
+<tr><td class="mono">gameplay.md</td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
+<tr><td class="mono">look.md</td><td><i class="dot"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
+<tr><td class="mono">sound.md</td><td><i class="no"></i></td><td><i class="dot"></i></td><td><i class="no"></i></td></tr>
+<tr><td class="mono">examples/lamp.png</td><td><i class="dot"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
+<tr class="grp"><td colspan="4">Who does it, with which tools</td></tr>
+<tr><td><span class="mono">builder.md</span> <span class="mut">edit, run</span></td><td><i class="dot o"></i></td><td><i class="no"></i></td><td><i class="no"></i></td></tr>
+<tr><td><span class="mono">researcher.md</span> <span class="mut">web search</span></td><td><i class="no"></i></td><td><i class="dot o"></i></td><td><i class="no"></i></td></tr>
+<tr><td><span class="mono">writer.md</span> <span class="mut">read, write</span></td><td><i class="no"></i></td><td><i class="no"></i></td><td><i class="dot o"></i><span class="new">new</span></td></tr></table>
+<p class="mut" style="margin-top:20px;font-size:20px">No agent fits? The main agent writes one, tells you, and reuses it next time.</p>
+</section>
+<section id="cost"><h2>Tokens a subagent loads before it starts working</h2>
+<div class="row"><div class="l">general-purpose<small>everything loaded</small></div><div class="bw"><div class="bar" style="width:660px"></div>67,568</div></div>
+<div class="row"><div class="l">Own tool list<small><span class="mono">tools:</span></small></div><div class="bw"><div class="bar" style="width:119px"></div>12,167</div></div>
+<div class="row"><div class="l">Own rules too<small class="mono">omitClaudeMd: true</small></div><div class="bw"><div class="bar" style="width:78px"></div>7,989</div></div>
+</section>
+<section id="batch"><h2>Small jobs are cheaper in one message</h2>
+<p class="mut" style="margin-top:12px;font-size:20px"><i class="key s1"></i>startup <i class="key s2" style="margin-left:24px"></i>work <span style="margin-left:24px">Example numbers, in thousands of tokens</span></p>
+<div class="row"><div class="l">Three messages<small>door, window, skirting</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:100px">5</div><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">36</span></div></div>
+<div class="row"><div class="l">One message<small>all three together</small></div><div class="bw" style="gap:0"><div class="seg s1" style="width:160px">8</div><div class="seg s2" style="width:80px">4</div><div class="seg s2" style="width:100px">5</div><div class="seg s2" style="width:60px">3</div><span style="margin-left:12px">20</span></div></div>
+</section>
+<script>const q=new URLSearchParams(location.search);document.documentElement.dataset.t=q.get('t');document.getElementById(q.get('f')).style.display='block'</script></body></html>
